@@ -146,14 +146,6 @@ const FREE_SERVICES: DevService[] = [
     link: "https://www.zoho.com/mail/zohomail-pricing.html",
     icon: "💼",
   },
-  {
-    name: "ReachHunt AI Outreach",
-    category: "email",
-    freeTierQuota: "Multi-channel AI outreach",
-    description: "AI outreach across LinkedIn, X (Twitter), email, and WhatsApp for founders and growth teams.",
-    link: "https://reachhunt.ai/?ref=TRYREACHHUNT",
-    icon: "🎯",
-  },
 
   // Storage & Object CDN
   {
