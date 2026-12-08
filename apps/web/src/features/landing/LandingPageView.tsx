@@ -1298,14 +1298,23 @@ export const LandingPageView: React.FC<LandingPageViewProps> = ({
             </div>
           </div>
 
-          <div className="pt-6 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-[#6c6960]">
-            <div>
-              © 2026 Chill2Build. All rights reserved. Built for Bharat & the Global Sovereign Web.
+          <div className="pt-6 border-t border-white/5 flex flex-col gap-4 text-[11px] text-[#6c6960]">
+            <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-5 gap-y-2 text-xs text-[#8c887e]">
+              <a href="/legal.html#terms" className="hover:text-white transition">Terms &amp; Conditions</a>
+              <a href="/legal.html#privacy" className="hover:text-white transition">Privacy Policy</a>
+              <a href="/legal.html#cookies" className="hover:text-white transition">Cookie Policy</a>
+              <a href="/legal.html#guidelines" className="hover:text-white transition">Community Guidelines</a>
+              <a href="/legal.html#grievance" className="hover:text-white transition">Grievance &amp; Contact</a>
             </div>
-            <div className="flex items-center gap-4 font-mono text-[10px]">
-              <span>ZERO_MDR: ENABLED</span>
-              <span>RLS_ISOLATION: 100%</span>
-              <span>TIMEZONE: ASIA/KOLKATA</span>
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
+              <div>
+                © 2026 Chill2Build (Operated by Itwield • MSME UDYAM-KR-03-0757050). All rights reserved.
+              </div>
+              <div className="flex items-center gap-4 font-mono text-[10px]">
+                <span>ZERO_MDR: ENABLED</span>
+                <span>RLS_ISOLATION: 100%</span>
+                <span>TIMEZONE: ASIA/KOLKATA</span>
+              </div>
             </div>
           </div>
         </div>
