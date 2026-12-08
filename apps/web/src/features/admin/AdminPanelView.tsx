@@ -10,7 +10,7 @@ interface AdminUser {
 }
 
 export const AdminPanelView: React.FC = () => {
-  const { session } = useAuth();
+  const { session, isLoading: isAuthLoading } = useAuth();
   const [users, setUsers] = useState<AdminUser[]>([]);
   const [storageMode, setStorageMode] = useState<string>("");
   const [loading, setLoading] = useState(true);
@@ -44,8 +44,14 @@ export const AdminPanelView: React.FC = () => {
   };
 
   useEffect(() => {
+    if (isAuthLoading) return;
+    if (!session?.access_token) {
+      setLoading(false);
+      setError("Please sign in on Chill2Build with your owner email first, then refresh this page.");
+      return;
+    }
     loadOverview();
-  }, [session?.access_token]);
+  }, [isAuthLoading, session?.access_token]);
 
   const handleDeleteUser = async (id: string, email?: string) => {
     if (!window.confirm(`Permanently delete user ${email || id}?`)) return;
