@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { ShieldAlert, Trash2, Users, RefreshCw, ArrowLeft } from "lucide-react";
 import { useAuth } from "../../contexts/AuthContext";
+import { supabase } from "../../lib/supabase";
 
 interface AdminUser {
   id: string;
@@ -25,9 +26,15 @@ export const AdminPanelView: React.FC = () => {
     setLoading(true);
     setError(null);
     try {
-      const token = session?.access_token;
+      const { data: sessionData } = await supabase.auth.getSession();
+      const token = session?.access_token || sessionData?.session?.access_token;
+      if (!token) {
+        setError("Please sign in on Chill2Build with your owner email first, then refresh this page.");
+        setLoading(false);
+        return;
+      }
       const res = await fetch(`${apiBase}/api/admin/overview`, {
-        headers: token ? { Authorization: `Bearer ${token}` } : {},
+        headers: { Authorization: `Bearer ${token}` },
       });
       if (!res.ok) {
         const body = await res.json().catch(() => ({}));
