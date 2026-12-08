@@ -6,6 +6,7 @@ import { authRouter } from "./routes/auth.routes.js";
 import { socialRouter } from "./routes/social.routes.js";
 import { founderRouter } from "./routes/founder.routes.js";
 import { aiRouter } from "./routes/ai.routes.js";
+import adminRouter from "./routes/admin.routes.js";
 import { authMiddleware } from "./middleware/auth.middleware.js";
 import { worldContextMiddleware } from "./middleware/world.middleware.js";
 import { createRateLimiter } from "./middleware/rate-limiter.middleware.js";
@@ -75,6 +76,9 @@ app.use("/api/founders", authMiddleware, worldContextMiddleware, founderRouter);
 
 // Central Balaga Intelligence Gateway (Milestone 1)
 app.use("/api/ai", authMiddleware, worldContextMiddleware, aiRouter);
+
+// Owner-Only Admin Panel
+app.use("/api/admin", adminRouter);
 
 export default app;
 

@@ -6,6 +6,7 @@ import { WorldLayout } from "./components/layout/WorldLayout";
 import { LandingPageView } from "./features/landing/LandingPageView";
 import { LoginModal, AuthModalMode } from "./features/landing/LoginModal";
 import { UpiPaymentModal } from "./features/landing/UpiPaymentModal";
+import { AdminPanelView } from "./features/admin/AdminPanelView";
 
 const AppContent: React.FC = () => {
   const { switchWorld } = useWorld();
@@ -183,6 +184,10 @@ const AppContent: React.FC = () => {
     setAuthModalMessage(null);
     setIsAuthModalOpen(true);
   };
+
+  if (typeof window !== "undefined" && window.location.pathname.startsWith("/admin")) {
+    return <AdminPanelView />;
+  }
 
   return (
     <>
