@@ -16,12 +16,17 @@ export const AdminPanelView: React.FC = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
+  const apiBase =
+    typeof window !== "undefined" && window.location.hostname === "localhost"
+      ? ""
+      : "https://balaga-online.onrender.com";
+
   const loadOverview = async () => {
     setLoading(true);
     setError(null);
     try {
       const token = session?.access_token;
-      const res = await fetch("/api/admin/overview", {
+      const res = await fetch(`${apiBase}/api/admin/overview`, {
         headers: token ? { Authorization: `Bearer ${token}` } : {},
       });
       if (!res.ok) {
@@ -45,7 +50,7 @@ export const AdminPanelView: React.FC = () => {
   const handleDeleteUser = async (id: string, email?: string) => {
     if (!window.confirm(`Permanently delete user ${email || id}?`)) return;
     const token = session?.access_token;
-    const res = await fetch(`/api/admin/users/${id}`, {
+    const res = await fetch(`${apiBase}/api/admin/users/${id}`, {
       method: "DELETE",
       headers: token ? { Authorization: `Bearer ${token}` } : {},
     });
