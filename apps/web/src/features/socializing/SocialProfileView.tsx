@@ -2169,6 +2169,18 @@ export const SocialProfileView: React.FC<SocialProfileViewProps> = ({
         displayName={profile.displayName}
       />
 
+      {/* Bottom Start to Post + Button */}
+      <div className="flex justify-center pt-4 pb-8">
+        <button
+          type="button"
+          onClick={() => window.dispatchEvent(new CustomEvent("chill2build:open-create"))}
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-black font-bold text-xs shadow-lg hover:bg-slate-200 transition active:scale-95"
+        >
+          <Plus className="w-4 h-4" />
+          <span>Start to post</span>
+        </button>
+      </div>
+
       {/* Floating Feedback Toast */}
       {toastMsg && (
         <div className="fixed bottom-20 sm:bottom-6 right-6 z-50 bg-slate-900 border border-violet-500/50 text-white text-xs px-4 py-2.5 rounded-xl shadow-2xl animate-in fade-in slide-in-from-bottom-2 duration-200">
