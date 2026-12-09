@@ -693,9 +693,9 @@ export const FoundersDashboard: React.FC<FoundersDashboardProps> = ({ onNavigate
 
               <div className="flex items-center gap-2.5 flex-wrap">
                 <h1 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
-                  {profile?.displayName || founderProfile?.displayName || "Member"}
+                  {profile?.displayName || "Member"}
                 </h1>
-                <span className="text-xs text-slate-400 font-mono">@{profile?.username || founderProfile?.username || "member"}</span>
+                <span className="text-xs text-slate-400 font-mono">@{profile?.username || "member"}</span>
                 {profile?.badge && (
                   <Badge type="verified_project" />
                 )}
@@ -707,7 +707,7 @@ export const FoundersDashboard: React.FC<FoundersDashboardProps> = ({ onNavigate
               </div>
 
               <p className="text-xs sm:text-sm text-slate-300 font-medium">
-                {profile?.headline || founderProfile?.headline || "No headline added yet"}
+                {profile?.headline || "No headline added yet"}
               </p>
               <div className="flex items-center gap-2 text-xs text-slate-400">
                 <Building2 className="w-3.5 h-3.5 text-emerald-400" />

@@ -68,7 +68,7 @@ const LOCATION_SUGGESTIONS = [
 
 export const FoundersProfileView: React.FC<FoundersProfileViewProps> = ({ onNavigateTab }) => {
   const { founderProfile } = useWorld();
-  const { account, isEmailVerified } = useAuth();
+  const { account } = useAuth();
   const storageKey = `chill2build_founder_profile_${account?.id || "guest"}`;
 
   const saved = (() => {
