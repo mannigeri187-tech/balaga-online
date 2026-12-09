@@ -894,6 +894,19 @@ export const SocialProfileView: React.FC<SocialProfileViewProps> = ({
 
           {/* 4. POSTS GRID (3-Column square layout with hover overlays) */}
           {activeTab === "posts" && (
+            userPosts.length === 0 ? (
+              <div className="py-16 flex flex-col items-center justify-center gap-3 text-center">
+                <p className="text-xs text-slate-400">No posts yet.</p>
+                <button
+                  type="button"
+                  onClick={() => window.dispatchEvent(new CustomEvent("chill2build:open-create"))}
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-black font-bold text-xs shadow-lg hover:bg-slate-200 transition active:scale-95"
+                >
+                  <Plus className="w-4 h-4" />
+                  <span>Start Post</span>
+                </button>
+              </div>
+            ) : (
             <div className="grid grid-cols-3 gap-1 md:gap-6">
               {userPosts.map((post) => (
                 <div
@@ -921,6 +934,7 @@ export const SocialProfileView: React.FC<SocialProfileViewProps> = ({
                 </div>
               ))}
             </div>
+            )
           )}
 
           {/* CREATOR SHOWCASE (S10) */}
@@ -2168,18 +2182,6 @@ export const SocialProfileView: React.FC<SocialProfileViewProps> = ({
         username={profile.username}
         displayName={profile.displayName}
       />
-
-      {/* Bottom Start to Post + Button */}
-      <div className="flex justify-center pt-4 pb-8">
-        <button
-          type="button"
-          onClick={() => window.dispatchEvent(new CustomEvent("chill2build:open-create"))}
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-black font-bold text-xs shadow-lg hover:bg-slate-200 transition active:scale-95"
-        >
-          <Plus className="w-4 h-4" />
-          <span>Start to post</span>
-        </button>
-      </div>
 
       {/* Floating Feedback Toast */}
       {toastMsg && (
