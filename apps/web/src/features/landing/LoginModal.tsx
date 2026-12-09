@@ -139,7 +139,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({
   };
 
   // Handle Login
-  const handleLoginSubmit = async (e: React.FormEvent) => {
+  const _handleLoginSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMessage(null);
     setSuccessMessage(null);
@@ -179,7 +179,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({
   };
 
   // Handle Sign Up
-  const handleSignUpSubmit = async (e: React.FormEvent) => {
+  const _handleSignUpSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMessage(null);
     setSuccessMessage(null);
