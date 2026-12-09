@@ -832,31 +832,6 @@ export const SocialFeed: React.FC<SocialFeedProps> = ({ initialTab = "for_you" }
             </div>
 
             {/* Quick Presets */}
-            <div className="flex items-center gap-2 pt-1 overflow-x-auto text-[11px] text-slate-400">
-              <span className="shrink-0 text-slate-500">Presets:</span>
-              <button
-                type="button"
-                onClick={() => setImageUrls((p) => [...p, "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?w=800&q=80"].slice(0, 4))}
-                className="px-2 py-0.5 rounded-md bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 shrink-0"
-              >
-                Cubbon Flora 🎨
-              </button>
-              <button
-                type="button"
-                onClick={() => setImageUrls((p) => [...p, "https://images.unsplash.com/photo-1544717305-2782549b5136?w=800&q=80"].slice(0, 4))}
-                className="px-2 py-0.5 rounded-md bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 shrink-0"
-              >
-                Nandi Hills 🚴
-              </button>
-              <button
-                type="button"
-                onClick={() => setImageUrls((p) => [...p, "https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=800&q=80"].slice(0, 4))}
-                className="px-2 py-0.5 rounded-md bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 shrink-0"
-              >
-                Sunrise Lake 🌅
-              </button>
-            </div>
-
             {/* Thumbnail Previews */}
             {imageUrls.length > 0 && (
               <div className="grid grid-cols-4 gap-2 pt-2">
