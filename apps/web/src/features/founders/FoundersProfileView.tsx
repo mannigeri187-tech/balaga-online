@@ -238,9 +238,9 @@ export const FoundersProfileView: React.FC<FoundersProfileViewProps> = ({ onNavi
                     <path id="openToArc" d="M 16,74 A 46,46 0 0,0 104,74" />
                   </defs>
                   <path d="M 10,72 A 52,52 0 0,0 110,72" fill="none" stroke="#15803d" strokeWidth="18" strokeLinecap="round" opacity="0.92" />
-                  <text fill="#ffffff" fontSize="9.5" fontWeight="800" letterSpacing="1.2">
+                  <text fill="#ffffff" fontSize="8.5" fontWeight="800" letterSpacing="1">
                     <textPath href="#openToArc" startOffset="50%" textAnchor="middle">
-                      #OPENTOWORK
+                      {`#OPENTO${opportunities[0].toUpperCase().replace(/[^A-Z]/g, "").slice(0, 10)}`}
                     </textPath>
                   </text>
                 </svg>

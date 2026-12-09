@@ -2018,29 +2018,47 @@ export const LinkedInFeedView: React.FC<LinkedInFeedViewProps> = ({ onNavigateTa
                 />
               </div>
 
-              {/* Optional Media URL */}
-              <div className="space-y-1">
-                <label className="text-[11px] text-slate-400 flex items-center gap-1">
-                  <Image className="w-3.5 h-3.5 text-blue-400" />
-                  <span>Media Image URL (Optional)</span>
-                </label>
+              {/* Optional Media Upload / URL */}
+              <div className="space-y-1.5">
+                <div className="flex items-center justify-between">
+                  <label className="text-[11px] text-slate-400 flex items-center gap-1">
+                    <Image className="w-3.5 h-3.5 text-blue-400" />
+                    <span>Photo / Media (Optional)</span>
+                  </label>
+                  <label className="cursor-pointer px-2.5 py-1 rounded-lg bg-blue-600/20 hover:bg-blue-600/30 border border-blue-500/30 text-[11px] font-semibold text-blue-300 transition">
+                    Upload from Device
+                    <input
+                      type="file"
+                      accept="image/*"
+                      className="hidden"
+                      onChange={(e) => {
+                        const file = e.target.files?.[0];
+                        if (!file) return;
+                        const reader = new FileReader();
+                        reader.onload = () => {
+                          if (typeof reader.result === "string") setComposerMediaUrl(reader.result);
+                        };
+                        reader.readAsDataURL(file);
+                      }}
+                    />
+                  </label>
+                </div>
                 <input
                   type="text"
-                  placeholder="https://images.unsplash.com/..."
-                  value={composerMediaUrl}
+                  placeholder="Or paste image URL (https://...)"
+                  value={composerMediaUrl.startsWith("data:") ? "Uploaded local photo ready ✓" : composerMediaUrl}
                   onChange={(e) => setComposerMediaUrl(e.target.value)}
                   className="w-full bg-slate-900/80 border border-slate-800 text-xs text-slate-200 rounded-xl px-3 py-2 focus:outline-none focus:border-emerald-500"
                 />
               </div>
 
-              {/* Topics Selection */}
-              <div>
-                <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block mb-1.5">
-                  Select Topics
+              {/* Topics & Custom Hashtags */}
+              <div className="space-y-2">
+                <label className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
+                  Select Topics / Add #Hashtags
                 </label>
                 <div className="flex flex-wrap gap-1.5">
-                  {topicOptions
-                    .filter((t) => t !== "All Topics")
+                  {Array.from(new Set([...topicOptions.filter((t) => t !== "All Topics"), ...composerTopics]))
                     .map((t) => {
                       const isSelected = composerTopics.includes(t);
                       return (
@@ -2063,6 +2081,22 @@ export const LinkedInFeedView: React.FC<LinkedInFeedViewProps> = ({ onNavigateTa
                       );
                     })}
                 </div>
+                <input
+                  type="text"
+                  placeholder="Type a custom #hashtag and press Enter..."
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter") {
+                      e.preventDefault();
+                      const tag = e.currentTarget.value.replace(/^#+/, "").trim();
+                      if (tag && !composerTopics.includes(tag)) {
+                        setComposerTopics((prev) => [...prev, tag]);
+                      }
+                      e.currentTarget.value = "";
+                    }
+                  }}
+                  className="w-full bg-slate-900/80 border border-slate-800 text-xs text-slate-200 rounded-xl px-3 py-2 focus:outline-none focus:border-emerald-500"
+                />
+              </div>
               </div>
 
               {/* Submit Buttons */}
