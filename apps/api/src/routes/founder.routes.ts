@@ -4222,6 +4222,40 @@ const handleSubmitProduct = async (req: Request, res: Response) => {
     }
   }
 
+  // Automatic Live URL Verification (Product Hunt-style real vs fake check)
+  const urlToVerify = parsed.data.websiteUrl || parsed.data.demoUrl;
+  if (urlToVerify) {
+    try {
+      const u = new URL(urlToVerify);
+      const host = u.hostname.toLowerCase();
+      if (
+        !["http:", "https:"].includes(u.protocol) ||
+        host === "localhost" ||
+        host === "127.0.0.1" ||
+        host.endsWith(".local") ||
+        host === "example.com" ||
+        host === "test.com"
+      ) {
+        return res.status(400).json({
+          error: "Rejected: Please submit a real, public website or app URL (no localhost or placeholder domains).",
+        });
+      }
+      let probe = await fetch(u.toString(), { method: "HEAD", signal: AbortSignal.timeout(4500), redirect: "follow" });
+      if (probe.status === 405) {
+        probe = await fetch(u.toString(), { method: "GET", signal: AbortSignal.timeout(4500), redirect: "follow" });
+      }
+      if (!probe.ok && probe.status >= 400) {
+        return res.status(400).json({
+          error: `Rejected: Your link returned HTTP ${probe.status}. Only live, working websites/apps are approved.`,
+        });
+      }
+    } catch {
+      return res.status(400).json({
+        error: "Rejected: Could not reach your website/app URL. Please verify it is live and try again.",
+      });
+    }
+  }
+
   // Generate unique slug
   const uniqueSlug = parsed.data.slug || generateUniqueProductSlug(parsed.data.name);
 
