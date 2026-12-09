@@ -13,7 +13,6 @@ import {
   VerificationDocument,
 } from "@platform/shared-types";
 import {
-  VERIFICATION_LEGAL_DISCLAIMER,
 } from "@platform/config";
 import {
   BlueProjectIcon,
@@ -236,12 +235,6 @@ export const VerificationCentreView: React.FC = () => {
             Submit, track, and authenticate project milestones and legal corporate registrations.
             Earn authentic trust badges recognized across the Indian startup ecosystem.
           </p>
-        </div>
-
-        {/* Legal Disclaimer Pill */}
-        <div className="mt-6 flex items-start gap-2.5 p-3 rounded-xl bg-slate-950/60 border border-slate-800/80 text-xs text-slate-400">
-          <Info className="w-4 h-4 text-amber-400 flex-shrink-0 mt-0.5" />
-          <span>{VERIFICATION_LEGAL_DISCLAIMER}</span>
         </div>
       </div>
 
