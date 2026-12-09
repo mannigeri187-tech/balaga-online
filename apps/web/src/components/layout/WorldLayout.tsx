@@ -229,7 +229,7 @@ export const WorldLayout: React.FC<WorldLayoutProps> = ({ onNavigateToLanding })
         />
 
         {/* Dynamic World Main Content */}
-        <main className="flex-1 p-4 sm:p-6 md:p-8 overflow-y-auto max-h-[calc(100vh-4rem)]">
+        <main className="flex-1 p-4 sm:p-6 md:p-8 overflow-y-auto min-h-[calc(100vh-4rem)] pb-24">
           {isLoading ? (
             <div className="flex items-center justify-center h-64">
               <div className="flex flex-col items-center gap-3">
