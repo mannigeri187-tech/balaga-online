@@ -60,7 +60,7 @@ export const VerificationCentreView: React.FC = () => {
         headers: { "x-platform-world": "founders", "x-mock-user": "true" },
       });
       if (res.ok) {
-        const data = await res.json();
+        const data = await res.text().then(t => t ? JSON.parse(t) : {});
         setApplications(data.applications || []);
       }
     } catch (err) {
@@ -111,7 +111,7 @@ export const VerificationCentreView: React.FC = () => {
         }),
       });
 
-      const data = await res.json();
+      const data = await res.text().then(t => t ? JSON.parse(t) : {});
       if (!res.ok) {
         setErrorMsg(data.error || "Failed to submit Blue verification application");
       } else {
@@ -169,7 +169,7 @@ export const VerificationCentreView: React.FC = () => {
         }),
       });
 
-      const data = await res.json();
+      const data = await res.text().then(t => t ? JSON.parse(t) : {});
       if (!res.ok) {
         setErrorMsg(data.error || "Failed to submit Teal verification application");
       } else {
@@ -214,7 +214,7 @@ export const VerificationCentreView: React.FC = () => {
         setAppealNotes("");
         fetchMyApplications();
       } else {
-        const d = await res.json();
+        const d = await res.text().then(t => t ? JSON.parse(t) : {});
         setErrorMsg(d.error || "Failed to submit appeal");
       }
     } catch (err: any) {

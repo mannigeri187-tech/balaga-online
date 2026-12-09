@@ -71,7 +71,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ currentTab, onTabChange, onCre
   const navItems = isSocial ? socialNavItems : founderNavItems;
 
   return (
-    <aside className="hidden md:flex w-64 border-r border-slate-800 bg-slate-950 p-4 flex-col justify-between shrink-0 h-[calc(100vh-4rem)] sticky top-16 select-none">
+    <aside className="hidden md:flex w-64 border-r border-slate-800 bg-slate-950 p-4 flex-col justify-between shrink-0 h-[calc(100vh-4rem)] sticky top-16 overflow-y-auto select-none">
       <div>
         <nav className="space-y-1 pt-2">
           {navItems.map((item) => {

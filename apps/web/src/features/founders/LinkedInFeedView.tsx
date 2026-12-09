@@ -1990,23 +1990,6 @@ export const LinkedInFeedView: React.FC<LinkedInFeedViewProps> = ({ onNavigateTa
                 </div>
               </div>
 
-              {/* Startup Affiliation Selector (If announcement or hiring) */}
-              {(composerPostType === "startup_announcement" || composerPostType === "hiring") && (
-                <div className="p-3 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1.5">
-                  <label className="text-[11px] font-bold text-emerald-400 block">
-                    Authorized Startup Affiliation
-                  </label>
-                  <select
-                    value={composerStartupId}
-                    onChange={(e) => setComposerStartupId(e.target.value)}
-                    className="w-full bg-slate-950 border border-slate-800 text-xs text-slate-200 rounded-xl px-3 py-2 focus:outline-none focus:border-emerald-500"
-                  >
-                    <option value="st-dev">NovaTech Systems (Owner)</option>
-                    <option value="st-mesh">BharatFin Mesh (Co-Founder)</option>
-                  </select>
-                </div>
-              )}
-
               {/* Post Content Textarea */}
               <div className="space-y-1">
                 <textarea

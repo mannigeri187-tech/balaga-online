@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { useWorld } from "../../contexts/WorldContext";
 import { Badge } from "../../components/ui/Badge";
 import { Button } from "../../components/ui/Button";
 import {
@@ -53,6 +54,7 @@ interface FoundersDashboardProps {
 }
 
 export const FoundersDashboard: React.FC<FoundersDashboardProps> = ({ onNavigateTab }) => {
+  const { founderProfile } = useWorld();
   // Loading & Feedback States
   const [isLoading, setIsLoading] = useState(true);
   const [actionLoading, setActionLoading] = useState<string | null>(null);
@@ -693,9 +695,9 @@ export const FoundersDashboard: React.FC<FoundersDashboardProps> = ({ onNavigate
 
               <div className="flex items-center gap-2.5 flex-wrap">
                 <h1 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
-                  {profile?.displayName || "Member"}
+                  {profile?.displayName || founderProfile?.displayName || "Member"}
                 </h1>
-                <span className="text-xs text-slate-400 font-mono">@{profile?.username || "member"}</span>
+                <span className="text-xs text-slate-400 font-mono">@{profile?.username || founderProfile?.username || "member"}</span>
                 {profile?.badge && (
                   <Badge type="verified_project" />
                 )}
@@ -727,7 +729,7 @@ export const FoundersDashboard: React.FC<FoundersDashboardProps> = ({ onNavigate
               <div className="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
                 <div
                   className="h-full bg-gradient-to-r from-emerald-500 to-teal-400 rounded-full transition-all duration-500"
-                  style={{ width: `${profile?.profileCompletion || 92}%` }}
+                  style={{ width: `${profile?.profileCompletion ?? 0}%` }}
                 />
               </div>
             </div>
@@ -737,7 +739,7 @@ export const FoundersDashboard: React.FC<FoundersDashboardProps> = ({ onNavigate
               <Button
                 variant="outline"
                 size="sm"
-                onClick={handleOpenMyProfile}
+                onClick={() => onNavigateTab?.("profile")}
                 icon={<Eye className="w-3.5 h-3.5" />}
               >
                 View Profile
