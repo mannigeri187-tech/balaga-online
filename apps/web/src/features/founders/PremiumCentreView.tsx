@@ -20,11 +20,13 @@ import {
 import { PREMIUM_BENEFITS } from "@platform/config";
 import { GoldPremiumCrown } from "../../components/ui/VerificationBadge";
 import { PremiumCrown } from "../../components/ui/PremiumCrown";
+import { UpiPaymentModal } from "../landing/UpiPaymentModal";
 
 export const PremiumCentreView: React.FC = () => {
   const [subDetails, setSubDetails] = useState<SubscriptionDetails | null>(null);
   const [activeTab, setActiveTab] = useState<"benefits" | "viewers" | "analytics" | "insights">("benefits");
   const [loading, setLoading] = useState(false);
+  const [showUpiModal, setShowUpiModal] = useState(false);
 
   // Profile Viewers State
   const [viewers, setViewers] = useState<ProfileViewerRecord[]>([]);
@@ -107,7 +109,7 @@ export const PremiumCentreView: React.FC = () => {
   }, []);
 
   const handleUpgrade = async () => {
-    window.dispatchEvent(new CustomEvent("chill2build:open-payment"));
+    setShowUpiModal(true);
   };
 
   const handleCancelAutoRenew = async () => {
@@ -404,6 +406,7 @@ export const PremiumCentreView: React.FC = () => {
           )}
         </div>
       )}
+      <UpiPaymentModal isOpen={showUpiModal} onClose={() => setShowUpiModal(false)} />
     </div>
   );
 };
