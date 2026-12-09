@@ -80,71 +80,8 @@ export const SocialNotifications: React.FC<SocialNotificationsProps> = ({ onNavi
       setNotifications(data.notifications || []);
       setUnreadCount(data.unreadCount || 0);
     } catch {
-      // High-fidelity fallback notifications matching Instagram Activity feed
-      const fallbackList: SocialNotification[] = [
-        {
-          id: "notif-speed",
-          recipientProfileId: "10000000-0000-0000-0000-000000000001",
-          actorProfileId: "acc-speed",
-          actor: {
-            id: "acc-speed",
-            username: "ishowspeed",
-            displayName: "IShowSpeed",
-            avatarUrl: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&q=80",
-          } as any,
-          notificationType: "follow",
-          message: "started following you.",
-          isRead: false,
-          createdAt: new Date(Date.now() - 1000 * 60 * 15).toISOString(),
-        },
-        {
-          id: "notif-priya",
-          recipientProfileId: "10000000-0000-0000-0000-000000000001",
-          actorProfileId: "acc-priya",
-          actor: {
-            id: "acc-priya",
-            username: "priya_art",
-            displayName: "Priya Rao",
-            avatarUrl: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&q=80",
-          } as any,
-          notificationType: "like",
-          message: "liked your post: 'Sunrise walk along the lake before work.'",
-          isRead: false,
-          createdAt: new Date(Date.now() - 1000 * 60 * 45).toISOString(),
-        },
-        {
-          id: "notif-kabir",
-          recipientProfileId: "10000000-0000-0000-0000-000000000001",
-          actorProfileId: "acc-kabir",
-          actor: {
-            id: "acc-kabir",
-            username: "kabir_rides",
-            displayName: "Kabir Mehta",
-            avatarUrl: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80",
-          } as any,
-          notificationType: "comment",
-          message: "commented on your photo: 'The sunrise lighting here is top notch!'",
-          isRead: true,
-          createdAt: new Date(Date.now() - 1000 * 3600 * 2).toISOString(),
-        },
-        {
-          id: "notif-tanvi",
-          recipientProfileId: "10000000-0000-0000-0000-000000000001",
-          actorProfileId: "acc-tanvi",
-          actor: {
-            id: "acc-tanvi",
-            username: "tanvi_reads",
-            displayName: "Tanvi Sharma",
-            avatarUrl: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&q=80",
-          } as any,
-          notificationType: "mention",
-          message: "mentioned you in a comment in Indie Cinema Club.",
-          isRead: true,
-          createdAt: new Date(Date.now() - 1000 * 3600 * 5).toISOString(),
-        },
-      ];
-      setNotifications(fallbackList);
-      setUnreadCount(fallbackList.filter((n) => !n.isRead).length);
+      setNotifications([]);
+      setUnreadCount(0);
       setError(null);
     } finally {
       setIsLoading(false);
