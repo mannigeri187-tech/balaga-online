@@ -93,7 +93,8 @@ export const GuardianSafeJourneyModal: React.FC<GuardianSafeJourneyModalProps> =
     if (navigator.geolocation) {
       navigator.geolocation.getCurrentPosition(
         (pos) => sendWithCoords(`https://maps.google.com/?q=${pos.coords.latitude},${pos.coords.longitude}`),
-        () => sendWithCoords()
+        () => sendWithCoords(),
+        { enableHighAccuracy: true, timeout: 8000, maximumAge: 0 }
       );
     } else {
       sendWithCoords();
