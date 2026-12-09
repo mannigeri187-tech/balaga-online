@@ -128,13 +128,16 @@
         document.getElementById('chatWidget').classList.toggle('hidden', !open);
       }
       function replyFor(text) {
-        const t = text.toLowerCase();
+        const t = text.toLowerCase().trim();
+        if (/^(hi|hello|hey|yo|namaste)\b/.test(t)) return 'Hey there! 👋 I am the Chill2Build 24/7 AI Support Assistant. How can I help you today?';
+        if (t.includes('who are you') || t.includes('what are you')) return 'I am the Chill2Build 24/7 AI Support Assistant. I can help you with Google Sign-In, Dual-Realm privacy, 0% UPI payments, and our Community & Ban Policies.';
+        if (t.includes('what is chill2build') || t.includes('about')) return 'Chill2Build is a dual-realm social and founder networking platform where your personal Socializing profile and Founders profile stay 100% separated under one login.';
         if (t.includes('sign') || t.includes('login') || t.includes('google')) return 'Click "Sign in with Google" on chill2build.online. No separate password is needed.';
         if (t.includes('ban') || t.includes('suspend') || t.includes('policy')) return 'Accounts involved in scams, phishing, harassment, impersonation, spam bots, or scraping are permanently banned under our Community Policy.';
         if (t.includes('realm') || t.includes('switch') || t.includes('dual')) return 'Chill2Build keeps your Socializing and Founders profiles strictly isolated under one login.';
         if (t.includes('upi') || t.includes('pay') || t.includes('fee')) return 'Yes! UPI payments go directly bank-to-bank via GPay, PhonePe, Paytm, or BHIM with 0% commission.';
-        if (t.includes('privacy') || t.includes('data')) return 'We follow strict data minimization (DPDP Act 2023): only name, email, and optional profile info are stored, and we never sell your data.';
-        return 'Thanks for asking! You can check our Policies at /legal.html or ask about Google Sign-In, Dual-Realm, UPI, Privacy, or Ban rules.';
+        if (t.includes('privacy') || t.includes('data') || t.includes('delete')) return 'We follow strict data minimization (DPDP Act 2023): only name, email, and optional profile info are stored, and we never sell your data.';
+        return 'Thanks for asking! You can check our Policies at /legal.html or ask me about Google Sign-In, Dual-Realm, UPI, Privacy, or Ban rules.';
       }
       function ask(q) {
         const body = document.getElementById('chatBody');
