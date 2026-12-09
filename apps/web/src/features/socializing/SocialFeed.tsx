@@ -683,38 +683,38 @@ export const SocialFeed: React.FC<SocialFeedProps> = ({ initialTab = "for_you" }
           </p>
         </div>
 
-        <div className="flex items-center gap-2 flex-wrap sm:flex-nowrap">
+        <div className="flex items-center gap-2 flex-wrap">
           <Button
             size="sm"
             onClick={() => setIsMicroAppsModalOpen(true)}
-            icon={<Code className="w-3.5 h-3.5 text-sky-400" />}
-            className="bg-slate-900 border border-sky-500/40 text-sky-300 hover:bg-slate-800 text-xs shrink-0"
+            icon={<Code className="w-3.5 h-3.5 text-slate-300" />}
+            className="bg-white/5 border border-white/10 text-slate-200 hover:bg-white/10 text-xs rounded-xl"
           >
-            Micro-Apps 💻
+            Micro-Apps
           </Button>
           <Button
             size="sm"
             onClick={() => setIsPredictionModalOpen(true)}
-            icon={<TrendingUp className="w-3.5 h-3.5 text-emerald-400" />}
-            className="bg-slate-900 border border-emerald-500/40 text-emerald-300 hover:bg-slate-800 text-xs shrink-0"
+            icon={<TrendingUp className="w-3.5 h-3.5 text-slate-300" />}
+            className="bg-white/5 border border-white/10 text-slate-200 hover:bg-white/10 text-xs rounded-xl"
           >
-            Prediction Stakes 📈
+            Prediction Stakes
           </Button>
           <Button
             size="sm"
             onClick={() => setIsTwinModalOpen(true)}
-            icon={<Bot className="w-3.5 h-3.5 text-violet-400" />}
-            className="bg-slate-900 border border-violet-500/40 text-violet-300 hover:bg-slate-800 text-xs shrink-0"
+            icon={<Bot className="w-3.5 h-3.5 text-slate-300" />}
+            className="bg-white/5 border border-white/10 text-slate-200 hover:bg-white/10 text-xs rounded-xl"
           >
-            Social Twin 🤖
+            Social Twin
           </Button>
           <Button
             size="sm"
             onClick={() => setIsAiModalOpen(true)}
-            icon={<Sparkles className="w-3.5 h-3.5 text-amber-400" />}
-            className="bg-slate-900 border border-amber-500/40 text-amber-300 hover:bg-slate-800 text-xs shrink-0"
+            icon={<Sparkles className="w-3.5 h-3.5 text-slate-300" />}
+            className="bg-white/5 border border-white/10 text-slate-200 hover:bg-white/10 text-xs rounded-xl"
           >
-            AI Digest 📢
+            AI Digest
           </Button>
         </div>
       </div>

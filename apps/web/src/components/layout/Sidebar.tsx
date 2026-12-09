@@ -89,10 +89,8 @@ export const Sidebar: React.FC<SidebarProps> = ({ currentTab, onTabChange, onCre
                 }}
                 className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl font-medium text-sm transition-all duration-150 ${
                   isActive
-                    ? isSocial
-                      ? "bg-violet-600 text-white shadow-md shadow-violet-900/30"
-                      : "bg-emerald-600 text-white shadow-md shadow-emerald-900/30"
-                    : "text-slate-400 hover:text-slate-200 hover:bg-slate-900"
+                    ? "bg-white/10 text-white border border-white/10"
+                    : "text-slate-400 hover:text-slate-200 hover:bg-white/5"
                 }`}
               >
                 <div className="flex items-center gap-3">
