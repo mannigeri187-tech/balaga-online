@@ -11,9 +11,6 @@ import {
   AlertCircle,
   Loader2,
   RefreshCw,
-  Heart,
-  Rocket,
-  Check,
 } from "lucide-react";
 import { useAuth } from "../../contexts/AuthContext";
 
@@ -62,7 +59,7 @@ export const LoginModal: React.FC<LoginModalProps> = ({
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
-  const [selectedRealm, setSelectedRealm] = useState<"socializing" | "founders">("socializing");
+  const [selectedRealm, _setSelectedRealm] = useState<"socializing" | "founders">("socializing");
 
   const [isLoading, setIsLoading] = useState(false);
   const [isGoogleLoading, setIsGoogleLoading] = useState(false);
