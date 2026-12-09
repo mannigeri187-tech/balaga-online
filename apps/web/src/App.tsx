@@ -185,6 +185,12 @@ const AppContent: React.FC = () => {
     setIsAuthModalOpen(true);
   };
 
+  useEffect(() => {
+    const openPayment = () => setIsPaymentModalOpen(true);
+    window.addEventListener("chill2build:open-payment", openPayment);
+    return () => window.removeEventListener("chill2build:open-payment", openPayment);
+  }, []);
+
   if (typeof window !== "undefined" && window.location.pathname.startsWith("/admin")) {
     return <AdminPanelView />;
   }

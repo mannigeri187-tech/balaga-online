@@ -107,28 +107,7 @@ export const PremiumCentreView: React.FC = () => {
   }, []);
 
   const handleUpgrade = async () => {
-    setLoading(true);
-    try {
-      const res = await fetch("/api/founders/subscriptions/upgrade", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "x-platform-world": "founders",
-          "x-mock-user": "true",
-        },
-        body: JSON.stringify({ tier: "premium", durationMonths: 12 }),
-      });
-      if (res.ok) {
-        await fetchSubscription();
-        await fetchViewers();
-        await fetchAnalytics();
-        await fetchInsights();
-      }
-    } catch (err) {
-      console.error("Failed to upgrade", err);
-    } finally {
-      setLoading(false);
-    }
+    window.dispatchEvent(new CustomEvent("chill2build:open-payment"));
   };
 
   const handleCancelAutoRenew = async () => {
