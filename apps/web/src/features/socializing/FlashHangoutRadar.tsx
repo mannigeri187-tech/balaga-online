@@ -22,45 +22,7 @@ export const FlashHangoutRadar: React.FC = () => {
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   // Initial Seed Beacons (Real Indian Metro Hotspots)
-  const [beacons, setBeacons] = useState<HangoutBeacon[]>([
-    {
-      id: "b-1",
-      creatorName: "Aarav Social",
-      creatorAvatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&q=80",
-      creatorUsername: "aarav_social",
-      title: "Filter coffee & consumer tech chat ☕",
-      location: "Third Wave Coffee, Indiranagar",
-      category: "coffee",
-      capacity: 4,
-      joinedUsers: ["priya_art", "kabir_rides"],
-      expiresAt: Date.now() + 52 * 60 * 1000, // 52 mins left
-    },
-    {
-      id: "b-2",
-      creatorName: "Kabir M.",
-      creatorAvatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80",
-      creatorUsername: "kabir_rides",
-      title: "Need 1 player for intermediate badminton 🏸",
-      location: "PlayMania, HSR Layout Sector 2",
-      category: "sports",
-      capacity: 4,
-      joinedUsers: ["rahul_tech", "rohan_builds"],
-      expiresAt: Date.now() + 74 * 60 * 1000, // 1h 14m left
-    },
-    {
-      id: "b-3",
-      creatorName: "Priya R.",
-      creatorAvatar: "https://images.unsplash.com/photo-1544717305-2782549b5136?w=400&q=80",
-      creatorUsername: "priya_art",
-      title: "Outdoor watercolor sketching & chill 🎨",
-      location: "Cubbon Park, Bamboo Grove",
-      category: "creative",
-      capacity: 6,
-      joinedUsers: ["ananya_design"],
-      expiresAt: Date.now() + 38 * 60 * 1000, // 38 mins left
-    },
-  ]);
-
+  const [beacons, setBeacons] = useState<HangoutBeacon[]>([]);
   // Form State
   const [newTitle, setNewTitle] = useState("");
   const [newLocation, setNewLocation] = useState("Church Street, Bengaluru");
