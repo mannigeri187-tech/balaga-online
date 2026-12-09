@@ -230,8 +230,21 @@ export const FoundersProfileView: React.FC<FoundersProfileViewProps> = ({ onNavi
             className="-mt-16 mb-4 relative inline-block cursor-pointer group"
             title="Click to upload profile photo"
           >
-            <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-full border-4 border-slate-950 bg-slate-800 flex items-center justify-center text-4xl font-black text-emerald-400 shadow-2xl overflow-hidden">
+            <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-full border-4 border-slate-950 bg-slate-800 flex items-center justify-center text-4xl font-black text-emerald-400 shadow-2xl overflow-hidden relative">
               {avatarUrl ? <img src={avatarUrl} alt={displayName} className="w-full h-full object-cover" /> : initial}
+              {opportunities.length > 0 && (
+                <svg viewBox="0 0 120 120" className="absolute inset-0 w-full h-full pointer-events-none">
+                  <defs>
+                    <path id="openToArc" d="M 16,74 A 46,46 0 0,0 104,74" />
+                  </defs>
+                  <path d="M 10,72 A 52,52 0 0,0 110,72" fill="none" stroke="#15803d" strokeWidth="18" strokeLinecap="round" opacity="0.92" />
+                  <text fill="#ffffff" fontSize="9.5" fontWeight="800" letterSpacing="1.2">
+                    <textPath href="#openToArc" startOffset="50%" textAnchor="middle">
+                      #OPENTOWORK
+                    </textPath>
+                  </text>
+                </svg>
+              )}
             </div>
             <div className="absolute inset-0 rounded-full bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
               <Camera className="w-6 h-6 text-white" />
