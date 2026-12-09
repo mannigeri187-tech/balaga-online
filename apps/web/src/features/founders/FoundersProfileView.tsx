@@ -174,7 +174,7 @@ export const FoundersProfileView: React.FC<FoundersProfileViewProps> = ({ onNavi
     notify("Profile saved!");
   };
 
-  const isVerifiedFounder = Boolean(isEmailVerified && account?.is18PlusVerified);
+  const isVerifiedFounder = Boolean(saved.isVerified);
   const isPremium = account?.subscriptionTier === "premium";
   const displayName = founderProfile?.displayName || account?.email?.split("@")[0] || "Founder";
   const initial = displayName.charAt(0).toUpperCase();

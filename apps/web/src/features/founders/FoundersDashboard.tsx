@@ -62,13 +62,13 @@ export const FoundersDashboard: React.FC<FoundersDashboardProps> = ({ onNavigate
   // Core Data States
   const [profile, setProfile] = useState<any>(null);
   const [metrics, setMetrics] = useState({
-    connections: 28,
-    profileViews: 142,
-    activeOpportunities: 4,
-    submittedApplications: 2,
-    activePartnerships: 3,
-    productsLaunched: 1,
-    profileMatch: 92,
+    connections: 0,
+    profileViews: 0,
+    activeOpportunities: 0,
+    submittedApplications: 0,
+    activePartnerships: 0,
+    productsLaunched: 0,
+    profileMatch: 0,
   });
   const [startups, setStartups] = useState<any[]>([]);
   const [attentionItems, setAttentionItems] = useState<any[]>([]);
@@ -693,9 +693,9 @@ export const FoundersDashboard: React.FC<FoundersDashboardProps> = ({ onNavigate
 
               <div className="flex items-center gap-2.5 flex-wrap">
                 <h1 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
-                  {profile?.displayName || "Aarav Sharma"}
+                  {profile?.displayName || founderProfile?.displayName || "Member"}
                 </h1>
-                <span className="text-xs text-slate-400 font-mono">@{profile?.username || "aarav_builder"}</span>
+                <span className="text-xs text-slate-400 font-mono">@{profile?.username || founderProfile?.username || "member"}</span>
                 {profile?.badge && (
                   <Badge type="verified_project" />
                 )}
@@ -707,11 +707,11 @@ export const FoundersDashboard: React.FC<FoundersDashboardProps> = ({ onNavigate
               </div>
 
               <p className="text-xs sm:text-sm text-slate-300 font-medium">
-                {profile?.headline || "Full-Stack Architect & AI Product Founder"}
+                {profile?.headline || founderProfile?.headline || "No headline added yet"}
               </p>
               <div className="flex items-center gap-2 text-xs text-slate-400">
                 <Building2 className="w-3.5 h-3.5 text-emerald-400" />
-                <span>{profile?.currentAffiliation || "Founder & CTO at NovaTech Systems"}</span>
+                <span>{profile?.currentAffiliation || (startups[0]?.name ? `Founder at ${startups[0].name}` : "No startup affiliation yet")}</span>
               </div>
             </div>
           </div>
@@ -722,7 +722,7 @@ export const FoundersDashboard: React.FC<FoundersDashboardProps> = ({ onNavigate
             <div className="w-full sm:w-56 bg-slate-950/80 border border-slate-800 p-2.5 rounded-xl space-y-1.5">
               <div className="flex items-center justify-between text-xs">
                 <span className="text-slate-400 font-medium">Profile Strength</span>
-                <span className="text-emerald-400 font-bold">{profile?.profileCompletion || 92}%</span>
+                <span className="text-emerald-400 font-bold">{profile?.profileCompletion ?? 0}%</span>
               </div>
               <div className="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
                 <div
