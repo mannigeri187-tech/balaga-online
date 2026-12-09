@@ -1,5 +1,5 @@
 // Chill2Build Service Worker - PWA & Edge Offline Caching (v1)
-const CACHE_NAME = 'chill2build-v1';
+const CACHE_NAME = 'chill2build-v2';
 const ASSETS_TO_CACHE = [
   '/',
   '/index.html',
