@@ -45,7 +45,7 @@ export const SocialInbox: React.FC = () => {
 
   // Conversations State
   const [conversations, setConversations] = useState<InboxConversation[]>([]);
-  const [requests, setRequests] = useState<InboxConversation[]>([]);
+  const [requests, setRequests] = useState<any[]>([]);
   // Active Messages Thread State
   const [messages, setMessages] = useState<Record<string, ExtendedSocialMessage[]>>({});
 
