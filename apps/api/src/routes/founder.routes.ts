@@ -4222,6 +4222,33 @@ const handleSubmitProduct = async (req: Request, res: Response) => {
     }
   }
 
+  // Gibberish / Keyboard-Mash Filter (only meaningful product copy allowed)
+  const isGibberish = (text: string, minWords = 1): boolean => {
+    const clean = text.trim();
+    if (!clean) return true;
+    const words = clean.split(/\s+/).filter(Boolean);
+    if (words.length < minWords) return true;
+    // Reject 5+ consecutive consonants, digits embedded inside letters, or < 20% vowels
+    if (/[bcdfghjklmnpqrstvwxz]{5,}/i.test(clean)) return true;
+    if (/[a-z]{2,}\d+[a-z]{2,}/i.test(clean)) return true;
+    const letters = clean.replace(/[^a-z]/gi, "");
+    if (letters.length >= 5) {
+      const vowels = (letters.match(/[aeiouy]/gi) || []).length;
+      if (vowels / letters.length < 0.2) return true;
+    }
+    return false;
+  };
+
+  if (
+    isGibberish(parsed.data.name, 1) ||
+    isGibberish(parsed.data.tagline, 2) ||
+    isGibberish(parsed.data.description, 3)
+  ) {
+    return res.status(400).json({
+      error: "Rejected: Please enter a real, meaningful product name, tagline (2+ words), and description (3+ words). Gibberish is not allowed.",
+    });
+  }
+
   // Automatic Live URL Verification (Product Hunt-style real vs fake check)
   const urlToVerify = parsed.data.websiteUrl || parsed.data.demoUrl;
   if (urlToVerify) {
