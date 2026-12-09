@@ -9,7 +9,7 @@ const LOCAL_STORAGE_KEY = "balaga_active_world";
 
 export const WorldProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { account } = useAuth();
-  const realName = account?.fullName || account?.email?.split("@")[0] || "Member";
+  const realName = account?.email?.split("@")[0] || "Member";
   const realHandle = (account?.email?.split("@")[0] || "member").replace(/[^a-zA-Z0-9_]/g, "_").toLowerCase();
 
   const [activeWorld, setActiveWorld] = useState<WorldType>(() => {
