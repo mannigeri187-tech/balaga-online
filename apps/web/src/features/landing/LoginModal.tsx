@@ -305,6 +305,8 @@ export const LoginModal: React.FC<LoginModalProps> = ({
     }
   };
 
+  void _handleLoginSubmit;
+  void _handleSignUpSubmit;
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#090D1B]/85 backdrop-blur-md animate-in fade-in duration-200">
       <div className="relative w-full max-w-lg max-h-[92vh] overflow-y-auto rounded-2xl bg-[#11182B] border border-[#263152] shadow-2xl p-6 sm:p-8 text-[#F4F5FA]">
