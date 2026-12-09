@@ -1,12 +1,17 @@
 import React, { createContext, useContext, useState, useEffect } from "react";
 import { WORLDS, WorldType } from "@platform/config";
 import { SocialProfile, FounderProfile, WorldContextState } from "@platform/shared-types";
+import { useAuth } from "./AuthContext";
 
 const WorldContext = createContext<WorldContextState | undefined>(undefined);
 
 const LOCAL_STORAGE_KEY = "balaga_active_world";
 
 export const WorldProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const { account } = useAuth();
+  const realName = account?.fullName || account?.email?.split("@")[0] || "Member";
+  const realHandle = (account?.email?.split("@")[0] || "member").replace(/[^a-zA-Z0-9_]/g, "_").toLowerCase();
+
   const [activeWorld, setActiveWorld] = useState<WorldType>(() => {
     const saved = localStorage.getItem(LOCAL_STORAGE_KEY) || localStorage.getItem("vanguard_active_world");
     return saved === WORLDS.SOCIALIZING || saved === WORLDS.FOUNDERS
@@ -14,41 +19,41 @@ export const WorldProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       : WORLDS.SOCIALIZING;
   });
 
-  const [socialProfile] = useState<SocialProfile | null>({
-    id: "10000000-0000-0000-0000-000000000001",
-    accountId: "00000000-0000-0000-0000-000000000001",
-    username: "aarav_social",
-    displayName: "Aarav Social",
-    bio: "Photography enthusiast & weekend badminton player.",
-    interests: ["Photography", "Travel", "Indie Cinema", "Fitness"],
-    hobbies: ["Badminton", "Baking"],
-    languages: ["English", "Hindi", "Kannada"],
-    broadLocation: "Bengaluru, Karnataka",
+  const socialProfile: SocialProfile | null = {
+    id: account?.id || "00000000-0000-0000-0000-000000000000",
+    accountId: account?.id || "00000000-0000-0000-0000-000000000000",
+    username: realHandle,
+    displayName: realName,
+    bio: "",
+    interests: [],
+    hobbies: [],
+    languages: [],
+    broadLocation: "",
     allowDmsFrom: "everyone",
     showActivityStatus: true,
     isPrivate: false,
     createdAt: new Date().toISOString(),
     updatedAt: new Date().toISOString(),
-  });
+  };
 
-  const [founderProfile] = useState<FounderProfile | null>({
-    id: "20000000-0000-0000-0000-000000000001",
-    accountId: "00000000-0000-0000-0000-000000000001",
-    username: "aarav_builder",
-    displayName: "Aarav Sharma",
-    headline: "Full-Stack Architect & AI Product Founder",
-    bio: "Building next-gen distributed platforms and real-time networking tools.",
-    skills: ["TypeScript", "React", "PostgreSQL", "System Architecture", "Go"],
-    interests: ["AI/ML", "B2B SaaS", "Developer Tools"],
-    experienceYears: 7,
-    roles: ["Founder", "CTO"],
+  const founderProfile: FounderProfile | null = {
+    id: account?.id || "00000000-0000-0000-0000-000000000000",
+    accountId: account?.id || "00000000-0000-0000-0000-000000000000",
+    username: realHandle,
+    displayName: realName,
+    headline: "",
+    bio: "",
+    skills: [],
+    interests: [],
+    experienceYears: 0,
+    roles: [],
     availability: "full_time",
-    workPreference: "hybrid",
-    broadLocation: "Bengaluru, Karnataka",
-    portfolioUrl: "https://github.com",
+    workPreference: "remote",
+    broadLocation: "",
+    portfolioUrl: "",
     createdAt: new Date().toISOString(),
     updatedAt: new Date().toISOString(),
-  });
+  };
 
   const [isLoading, setIsLoading] = useState(false);
 
