@@ -77,11 +77,27 @@ export const GuardianSafeJourneyModal: React.FC<GuardianSafeJourneyModalProps> =
   };
 
   const triggerSOS = () => {
-    const alertMsg = `🚨 EMERGENCY ALERT from Aarav on Chill2Build Guardian Beacon!\nLocation: Heading to ${destination}.\nETA expired or assistance needed. Please call or check immediately!`;
-    navigator.clipboard?.writeText(alertMsg);
-    alert(
-      "EMERGENCY DISTRESS BEACON ACTIVATED!\n\nAlert copied to clipboard and high-priority push notification dispatched to your selected guardians (Priya Rao, Kabir Mehta)."
-    );
+    const sendWithCoords = (mapsUrl?: string) => {
+      const locLine = mapsUrl ? `\nLive GPS: ${mapsUrl}` : "";
+      const alertMsg = `🚨 EMERGENCY ALERT on Chill2Build Guardian Beacon!\nDestination: ${destination}.${locLine}\nPlease call or check immediately!`;
+      navigator.clipboard?.writeText(alertMsg);
+      if (navigator.share) {
+        navigator.share({ title: "Guardian Emergency Alert", text: alertMsg }).catch(() => {
+          window.open(`https://wa.me/?text=${encodeURIComponent(alertMsg)}`, "_blank");
+        });
+      } else {
+        window.open(`https://wa.me/?text=${encodeURIComponent(alertMsg)}`, "_blank");
+      }
+    };
+
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        (pos) => sendWithCoords(`https://maps.google.com/?q=${pos.coords.latitude},${pos.coords.longitude}`),
+        () => sendWithCoords()
+      );
+    } else {
+      sendWithCoords();
+    }
   };
 
   const formatTime = (secs: number) => {
