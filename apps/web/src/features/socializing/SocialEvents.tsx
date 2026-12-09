@@ -24,74 +24,7 @@ export const SocialEvents: React.FC = () => {
   const [attendeesModalEvent, setAttendeesModalEvent] = useState<SocialEvent | null>(null);
 
   // Events State
-  const [events, setEvents] = useState<SocialEvent[]>([
-    {
-      id: "ev-1",
-      organizerId: "10000000-0000-0000-0000-000000000002",
-      title: "Cubbon Park Weekend Botanical Sketching",
-      description: "Join fellow artists for a gentle morning sketching the ancient bamboo groves, bandstand, and colonial stone gazebos in Cubbon Park. All skill levels welcome!",
-      category: "Art & Sketching",
-      venueName: "Cubbon Park Bandstand (Public Park)",
-      city: "Bengaluru",
-      isOnline: false,
-      startTime: new Date(Date.now() + 86400000 * 3).toISOString(),
-      endTime: new Date(Date.now() + 86400000 * 3 + 3600000 * 3).toISOString(),
-      publicSafetyGuidance: "Public park venue only. Please bring your own water bottle and meet near the bandstand.",
-      isAttendeeListVisible: true,
-      status: "active",
-      rsvpsCount: {
-        going: 18,
-        interested: 12,
-      },
-      myRsvp: "going",
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
-    },
-    {
-      id: "ev-2",
-      organizerId: "10000000-0000-0000-0000-000000000003",
-      title: "Dawn Century Prep: Nandi Hills Weekend Rollout",
-      description: "65km group endurance ride starting from Hebbal flyover to the base of Nandi Hills. Pace: 24-27 km/h. Rear lights and helmets mandatory.",
-      category: "Cycling & Fitness",
-      venueName: "Hebbal Esteem Mall Plaza (Public Meeting Point)",
-      city: "Bengaluru",
-      isOnline: false,
-      startTime: new Date(Date.now() + 86400000 * 5).toISOString(),
-      endTime: new Date(Date.now() + 86400000 * 5 + 3600000 * 4).toISOString(),
-      publicSafetyGuidance: "Helmets and rear lights mandatory. Stay in single file on NH44.",
-      isAttendeeListVisible: true,
-      status: "active",
-      rsvpsCount: {
-        going: 12,
-        interested: 9,
-      },
-      myRsvp: "interested",
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
-    },
-    {
-      id: "ev-3",
-      organizerId: "10000000-0000-0000-0000-000000000001",
-      title: "Sunday Silent Reading & Filter Coffee Meetup",
-      description: "60 minutes of uninterrupted silent reading with your current paperback or kindle, followed by group introductions and coffee.",
-      category: "Books & Literature",
-      venueName: "Third Wave Coffee Roasters (Indiranagar 100ft Rd)",
-      city: "Bengaluru",
-      isOnline: false,
-      startTime: new Date(Date.now() + 86400000 * 7).toISOString(),
-      endTime: new Date(Date.now() + 86400000 * 7 + 3600000 * 2).toISOString(),
-      publicSafetyGuidance: "Public cafe venue. Seating limited to first 15 confirmed attendees.",
-      isAttendeeListVisible: true,
-      status: "active",
-      rsvpsCount: {
-        going: 14,
-        interested: 7,
-      },
-      myRsvp: "going",
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
-    },
-  ]);
+  const [events, setEvents] = useState<SocialEvent[]>([]);
 
   // Create Event Form
   const [newTitle, setNewTitle] = useState("");

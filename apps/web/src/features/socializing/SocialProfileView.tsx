@@ -116,7 +116,7 @@ export const SocialProfileView: React.FC<SocialProfileViewProps> = ({
   const [proEmail, setProEmail] = useState("aarav.social@chill2build.online");
 
   // 1. Note State & Modal (Instagram Note Feature)
-  const [activeNote, setActiveNote] = useState<string | null>("Filter coffee & sketches ☕");
+  const [activeNote, setActiveNote] = useState<string | null>(null);
   const [isNoteModalOpen, setIsNoteModalOpen] = useState(false);
   const [noteDraft, setNoteDraft] = useState(activeNote || "");
 
@@ -226,7 +226,7 @@ export const SocialProfileView: React.FC<SocialProfileViewProps> = ({
     },
     {
       id: "p-6",
-      imageUrl: "https://images.unsplash.com/photo-1452421822248-d4c2b47f0c81?w=800&q=80",
+      imageUrl: "https://images.unsplash.com/photo-145242020-d4c2b47f0c81?w=800&q=80",
       caption: "Weekend literature reading club notes & journaling",
       likesCount: 164,
       commentsCount: 15,
@@ -291,7 +291,7 @@ export const SocialProfileView: React.FC<SocialProfileViewProps> = ({
       id: "col-3",
       title: "Literature & Regional Essay Vault",
       itemsCount: 2,
-      coverUrl: "https://images.unsplash.com/photo-1452421822248-d4c2b47f0c81?w=800&q=80",
+      coverUrl: "https://images.unsplash.com/photo-145242020-d4c2b47f0c81?w=800&q=80",
       actionType: "circle",
       actionLabel: "Open Reading Circle ☕",
     },
@@ -363,7 +363,7 @@ export const SocialProfileView: React.FC<SocialProfileViewProps> = ({
       milestones: [
         {
           id: "m-11",
-          photoUrl: "https://images.unsplash.com/photo-1452421822248-d4c2b47f0c81?w=800&q=80",
+          photoUrl: "https://images.unsplash.com/photo-145242020-d4c2b47f0c81?w=800&q=80",
           title: "Final Year Degree Project & Exhibition",
           date: "May 2023",
           note: "Presented the thesis on spatial interfaces for collaborative creator guilds.",
@@ -835,11 +835,11 @@ export const SocialProfileView: React.FC<SocialProfileViewProps> = ({
               <span className="text-slate-400">posts</span>
             </div>
             <div>
-              <span className="font-semibold text-slate-100">248</span>{" "}
+              <span className="font-semibold text-slate-100">0</span>{" "}
               <span className="text-slate-400">followers</span>
             </div>
             <div>
-              <span className="font-semibold text-slate-100">182</span>{" "}
+              <span className="font-semibold text-slate-100">0</span>{" "}
               <span className="text-slate-400">following</span>
             </div>
           </div>
