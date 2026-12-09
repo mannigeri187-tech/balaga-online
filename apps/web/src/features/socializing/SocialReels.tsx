@@ -25,7 +25,6 @@ export const SocialReels: React.FC = () => {
 
   const [reels, setReels] = useState<
     Array<SocialReel & { commentsList?: Array<{ id: string; author: string; text: string; time: string }> }>
-  >([
   >([]);
 
   const [activeReelIndex, setActiveReelIndex] = useState(0);
