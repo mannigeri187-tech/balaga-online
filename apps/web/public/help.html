@@ -7,7 +7,7 @@
     <link rel="icon" type="image/svg+xml" href="/icon.svg" />
     <style>
       body { margin: 0; font-family: Inter, system-ui, -apple-system, sans-serif; background: #060709; color: #e2e8f0; line-height: 1.6; }
-      .wrap { max-width: 900px; margin: 0 auto; padding: 40px 20px 80px; }
+      .wrap { max-width: 900px; margin: 0 auto; padding: 40px 20px 100px; }
       header { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 18px; margin-bottom: 32px; }
       .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; font-weight: 800; font-size: 18px; }
       .brand img { width: 28px; height: 28px; border-radius: 8px; }
@@ -15,8 +15,11 @@
       .back:hover { color: #fff; }
       h1 { font-size: 28px; color: #fff; margin: 0 0 8px; }
       .sub { color: #94a3b8; font-size: 14px; margin-bottom: 20px; }
-      input { width: 100%; box-sizing: border-box; padding: 12px 16px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.15); background: #0f172a; color: #fff; font-size: 14px; margin-bottom: 32px; }
-      input:focus { outline: none; border-color: #ff8c00; }
+      .search { width: 100%; box-sizing: border-box; padding: 12px 16px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.15); background: #0f172a; color: #fff; font-size: 14px; margin-bottom: 24px; }
+      .search:focus { outline: none; border-color: #ff8c00; }
+      .support-box { display: flex; align-items: center; justify-content: space-between; gap: 16px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; padding: 18px 22px; margin-bottom: 28px; cursor: pointer; }
+      .support-box:hover { border-color: #ff8c00; }
+      .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #22c55e; margin-right: 6px; }
       .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin-bottom: 36px; }
       .card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 18px; }
       .card h3 { margin: 0 0 8px; font-size: 15px; color: #fff; }
@@ -24,7 +27,20 @@
       .card a { color: #ff8c00; text-decoration: none; font-size: 12px; display: inline-block; margin-top: 8px; }
       footer { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 20px; font-size: 12px; color: #64748b; display: flex; flex-wrap: wrap; gap: 16px; }
       footer a { color: #94a3b8; text-decoration: none; }
-      footer a:hover { color: #fff; }
+      /* Floating 24/7 Chatbot */
+      .chat-widget { position: fixed; right: 20px; bottom: 20px; width: 340px; max-width: calc(100vw - 32px); background: #0f172a; border: 1px solid rgba(255,255,255,0.15); border-radius: 16px; box-shadow: 0 20px 50px rgba(0,0,0,0.6); display: flex; flex-direction: column; overflow: hidden; z-index: 50; }
+      .chat-head { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; background: #111827; border-bottom: 1px solid rgba(255,255,255,0.08); font-weight: 700; font-size: 14px; color: #fff; }
+      .chat-head button { background: none; border: none; color: #94a3b8; cursor: pointer; font-size: 16px; }
+      .chat-body { padding: 14px; max-height: 300px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; font-size: 13px; }
+      .msg-bot { background: rgba(255,255,255,0.06); color: #e2e8f0; padding: 10px 12px; border-radius: 12px; align-self: flex-start; }
+      .msg-user { background: #2d6bff; color: #fff; padding: 8px 12px; border-radius: 12px; align-self: flex-end; }
+      .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+      .chip { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.15); color: #cbd5e1; padding: 6px 10px; border-radius: 999px; font-size: 12px; cursor: pointer; text-align: left; }
+      .chip:hover { border-color: #ff8c00; color: #fff; }
+      .chat-foot { display: flex; gap: 6px; padding: 10px; border-top: 1px solid rgba(255,255,255,0.08); background: #0b1120; }
+      .chat-foot input { flex: 1; background: #1e293b; border: 1px solid rgba(255,255,255,0.1); border-radius: 999px; padding: 8px 12px; color: #fff; font-size: 13px; }
+      .chat-foot button { background: #ff8c00; color: #000; border: none; border-radius: 999px; padding: 0 14px; font-weight: 700; cursor: pointer; }
+      .hidden { display: none; }
     </style>
   </head>
   <body>
@@ -35,27 +51,35 @@
       </header>
 
       <h1>Hi, we&rsquo;re here to help.</h1>
-      <p class="sub">Find answers on account access, dual-realm privacy, zero-fee UPI, and community ban policies.</p>
+      <p class="sub">Search answers or chat with our 24/7 AI Support Assistant.</p>
 
-      <input id="q" type="text" placeholder="Search help topics (e.g., ban, Google sign in, privacy, UPI, delete account)..." oninput="filterCards()" />
+      <input id="q" class="search" type="text" placeholder="How can we help? (e.g., Google sign in, ban policy, UPI, privacy)..." oninput="filterCards()" />
+
+      <div class="support-box" onclick="toggleChat(true)">
+        <div>
+          <div style="font-weight:700;color:#fff;font-size:15px;">Chat with support</div>
+          <div style="font-size:12px;color:#94a3b8;margin-top:2px;"><span class="dot"></span>Online 24/7 &bull; Instant AI Assistant</div>
+        </div>
+        <span style="color:#ff8c00;font-size:13px;font-weight:600;">Open Chat &rarr;</span>
+      </div>
 
       <div class="grid" id="cards">
         <div class="card">
           <h3>Sign in with Google Only</h3>
-          <p>Chill2Build uses Google Sign-In for instant, verified, passwordless access with zero email/password hassle.</p>
+          <p>Chill2Build uses Google Sign-In for instant, verified, passwordless access.</p>
         </div>
         <div class="card">
           <h3>Dual-Realm Isolation</h3>
-          <p>Your Socializing profile and Founders profile are 100% separated. Activity in one realm never leaks into the other.</p>
+          <p>Your Socializing profile and Founders profile are 100% separated with zero data bleed.</p>
         </div>
         <div class="card">
           <h3>Account Ban &amp; Suspension Policy</h3>
-          <p>Scams, phishing, harassment, impersonation, spam bots, or scraping result in immediate suspension or permanent ban.</p>
+          <p>Scams, phishing, harassment, impersonation, spam bots, or scraping result in an immediate permanent ban.</p>
           <a href="/legal.html#guidelines">Read Ban Policy &rarr;</a>
         </div>
         <div class="card">
           <h3>Data &amp; Privacy (DPDP Act 2023)</h3>
-          <p>We only collect your name, email, and optional profile info. We never sell your data or collect unnecessary IDs.</p>
+          <p>We only collect your name, email, and optional profile info. We never sell your data.</p>
           <a href="/legal.html#privacy">Read Privacy Policy &rarr;</a>
         </div>
         <div class="card">
@@ -63,20 +87,34 @@
           <p>UPI payments happen directly bank-to-bank via GPay, PhonePe, Paytm, or BHIM with 0% platform commission.</p>
           <a href="/legal.html#terms">Read Terms &rarr;</a>
         </div>
-        <div class="card">
-          <h3>Grievance Redressal &amp; Contact (IT Rules, 2021)</h3>
-          <p><strong>Grievance Officer:</strong> Manjunath H Annigeri<br/><strong>Entity:</strong> Itwield (MSME Udyam: UDYAM-KR-03-0757050)<br/><strong>Location:</strong> Bengaluru, Karnataka, India</p>
-          <a href="/legal.html#grievance">View Full Grievance Policy &rarr;</a>
-        </div>
       </div>
 
       <footer>
-        <span>&copy; 2026 Chill2Build (Itwield &bull; UDYAM-KR-03-0757050)</span>
+        <span>&copy; 2026 Chill2Build</span>
         <a href="/legal.html#terms">Terms</a>
         <a href="/legal.html#privacy">Privacy</a>
         <a href="/legal.html#guidelines">Ban Policy</a>
-        <a href="/legal.html#grievance">Grievance</a>
       </footer>
+    </div>
+
+    <div class="chat-widget" id="chatWidget">
+      <div class="chat-head">
+        <span><span class="dot"></span>Help &bull; 24/7 Live</span>
+        <button onclick="toggleChat(false)" title="Close">&times;</button>
+      </div>
+      <div class="chat-body" id="chatBody">
+        <div class="msg-bot">Hi there! With AI support, I can answer questions about Chill2Build 24/7. Try one below or ask a question:</div>
+        <div class="chips">
+          <button class="chip" onclick="ask('How do I sign in?')">How do I sign in?</button>
+          <button class="chip" onclick="ask('Why do accounts get banned?')">Why do accounts get banned?</button>
+          <button class="chip" onclick="ask('How does Dual-Realm work?')">How does Dual-Realm work?</button>
+          <button class="chip" onclick="ask('Is UPI 0% commission?')">Is UPI 0% commission?</button>
+        </div>
+      </div>
+      <form class="chat-foot" onsubmit="event.preventDefault(); askInput();">
+        <input id="chatInput" type="text" placeholder="Ask a question..." />
+        <button type="submit">&uarr;</button>
+      </form>
     </div>
 
     <script>
@@ -85,6 +123,30 @@
         document.querySelectorAll('#cards .card').forEach(c => {
           c.style.display = c.innerText.toLowerCase().includes(q) ? '' : 'none';
         });
+      }
+      function toggleChat(open) {
+        document.getElementById('chatWidget').classList.toggle('hidden', !open);
+      }
+      function replyFor(text) {
+        const t = text.toLowerCase();
+        if (t.includes('sign') || t.includes('login') || t.includes('google')) return 'Click "Sign in with Google" on chill2build.online. No separate password is needed.';
+        if (t.includes('ban') || t.includes('suspend') || t.includes('policy')) return 'Accounts involved in scams, phishing, harassment, impersonation, spam bots, or scraping are permanently banned under our Community Policy.';
+        if (t.includes('realm') || t.includes('switch') || t.includes('dual')) return 'Chill2Build keeps your Socializing and Founders profiles strictly isolated under one login.';
+        if (t.includes('upi') || t.includes('pay') || t.includes('fee')) return 'Yes! UPI payments go directly bank-to-bank via GPay, PhonePe, Paytm, or BHIM with 0% commission.';
+        if (t.includes('privacy') || t.includes('data')) return 'We follow strict data minimization (DPDP Act 2023): only name, email, and optional profile info are stored, and we never sell your data.';
+        return 'Thanks for asking! You can check our Policies at /legal.html or ask about Google Sign-In, Dual-Realm, UPI, Privacy, or Ban rules.';
+      }
+      function ask(q) {
+        const body = document.getElementById('chatBody');
+        body.innerHTML += `<div class="msg-user">${q}</div><div class="msg-bot">${replyFor(q)}</div>`;
+        body.scrollTop = body.scrollHeight;
+      }
+      function askInput() {
+        const inp = document.getElementById('chatInput');
+        const val = inp.value.trim();
+        if (!val) return;
+        inp.value = '';
+        ask(val);
       }
     </script>
   </body>
