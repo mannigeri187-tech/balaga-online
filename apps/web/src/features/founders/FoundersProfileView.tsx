@@ -297,17 +297,17 @@ export const FoundersProfileView: React.FC<FoundersProfileViewProps> = ({ onNavi
             )}
           </div>
 
-          {/* Action Buttons */}
+          {/* Action Buttons (LinkedIn-style pill buttons) */}
           <div className="flex flex-wrap items-center gap-2.5 mt-6">
             <button
               onClick={() => setShowOppModal(true)}
-              className="px-4 py-2 rounded-xl font-bold text-xs bg-emerald-600 hover:bg-emerald-500 text-white shadow-lg shadow-emerald-900/30 transition"
+              className="px-5 py-2 rounded-full font-semibold text-xs bg-[#0a66c2] hover:bg-[#004182] text-white transition"
             >
               Open to Opportunities
             </button>
             <button
               onClick={() => setShowSectionModal(true)}
-              className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold text-xs transition"
+              className="px-5 py-2 rounded-full bg-transparent hover:bg-[#0a66c2]/10 text-[#70b5f9] border border-[#0a66c2] font-semibold text-xs transition"
             >
               Add Profile Section
             </button>
@@ -316,7 +316,7 @@ export const FoundersProfileView: React.FC<FoundersProfileViewProps> = ({ onNavi
                 navigator.clipboard?.writeText(window.location.href);
                 notify("Profile link copied!");
               }}
-              className="px-3.5 py-2 rounded-xl bg-slate-950 hover:bg-slate-800 text-slate-300 border border-slate-800 font-semibold text-xs flex items-center gap-1.5 transition"
+              className="px-4 py-2 rounded-full bg-transparent hover:bg-white/10 text-slate-200 border border-white/25 font-semibold text-xs flex items-center gap-1.5 transition"
             >
               <Share2 className="w-3.5 h-3.5" /> Share
             </button>
