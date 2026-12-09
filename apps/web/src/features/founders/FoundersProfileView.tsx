@@ -242,7 +242,7 @@ export const FoundersProfileView: React.FC<FoundersProfileViewProps> = ({ onNavi
             <div className="space-y-1.5 max-w-2xl">
               <div className="flex items-center gap-2 flex-wrap">
                 <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">{displayName}</h1>
-                {isPremium && <PremiumCrown size={18} />}
+                {isPremium && <PremiumCrown size="sm" />}
                 {isVerifiedFounder && (
                   <span title="Verified Account">
                     <BlueProjectIcon size={16} />
