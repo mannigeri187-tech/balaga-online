@@ -2097,7 +2097,6 @@ export const LinkedInFeedView: React.FC<LinkedInFeedViewProps> = ({ onNavigateTa
                   className="w-full bg-slate-900/80 border border-slate-800 text-xs text-slate-200 rounded-xl px-3 py-2 focus:outline-none focus:border-emerald-500"
                 />
               </div>
-              </div>
 
               {/* Submit Buttons */}
               <div className="flex items-center justify-end gap-2 pt-3 border-t border-slate-800">
