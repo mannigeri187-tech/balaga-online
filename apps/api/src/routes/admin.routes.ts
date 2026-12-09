@@ -5,6 +5,32 @@ import { supabase, supabaseServiceKey } from "../lib/supabase.js";
 
 const router = Router();
 
+export interface UserReport {
+  id: string;
+  reporterEmail: string;
+  targetType: string;
+  targetId: string;
+  reason: string;
+  createdAt: string;
+}
+
+const reportsQueue: UserReport[] = [];
+
+// Any authenticated user can submit a report
+router.post("/report", authMiddleware, (req: Request, res: Response) => {
+  const { targetType = "content", targetId = "unknown", reason = "Suspicious activity" } = req.body || {};
+  const report: UserReport = {
+    id: `rep_${Date.now()}`,
+    reporterEmail: req.user?.email || "anonymous",
+    targetType: String(targetType),
+    targetId: String(targetId),
+    reason: String(reason),
+    createdAt: new Date().toISOString(),
+  };
+  reportsQueue.unshift(report);
+  return res.status(201).json({ reported: true, reportId: report.id });
+});
+
 const DEFAULT_ADMIN_EMAILS = [
   "manjunathannigeri120@gmail.com",
   "supporthackverse.ai@gmail.com",
@@ -57,7 +83,14 @@ router.get("/overview", async (_req: Request, res: Response) => {
     storageMode: isSupabaseConfigured ? "supabase_postgresql" : "in_memory",
     totalUsers: supabaseUsers.length || accounts.length,
     users: supabaseUsers.length > 0 ? supabaseUsers : accounts,
+    reports: reportsQueue,
   });
+});
+
+router.delete("/reports/:id", (req: Request, res: Response) => {
+  const idx = reportsQueue.findIndex((r) => r.id === req.params.id);
+  if (idx !== -1) reportsQueue.splice(idx, 1);
+  return res.json({ dismissed: true, id: req.params.id });
 });
 
 router.delete("/users/:id", async (req: Request, res: Response) => {

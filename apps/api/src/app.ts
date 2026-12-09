@@ -10,6 +10,7 @@ import adminRouter from "./routes/admin.routes.js";
 import { authMiddleware } from "./middleware/auth.middleware.js";
 import { worldContextMiddleware } from "./middleware/world.middleware.js";
 import { createRateLimiter } from "./middleware/rate-limiter.middleware.js";
+import { linkSafetyMiddleware } from "./middleware/link-safety.middleware.js";
 
 export const app = express();
 
@@ -70,9 +71,16 @@ const authLimiter = createRateLimiter({
 });
 app.use("/api/auth", authLimiter, authRouter);
 
+// Rate limiter & Link Safety Shield for Social & Founders content
+const contentLimiter = createRateLimiter({
+  windowMs: 60 * 1000,
+  max: 40,
+  message: "Rate limit exceeded. Please slow down before posting again.",
+});
+
 // World-Scoped Routes (Enforces authentication THEN world boundary verification)
-app.use("/api/social", authMiddleware, worldContextMiddleware, socialRouter);
-app.use("/api/founders", authMiddleware, worldContextMiddleware, founderRouter);
+app.use("/api/social", authMiddleware, worldContextMiddleware, contentLimiter, linkSafetyMiddleware, socialRouter);
+app.use("/api/founders", authMiddleware, worldContextMiddleware, contentLimiter, linkSafetyMiddleware, founderRouter);
 
 // Central Balaga Intelligence Gateway (Milestone 1)
 app.use("/api/ai", authMiddleware, worldContextMiddleware, aiRouter);
