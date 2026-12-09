@@ -126,7 +126,7 @@ export const SocialProfileView: React.FC<SocialProfileViewProps> = ({
   const avatarFileInputRef = useRef<HTMLInputElement>(null);
 
   // 3. Highlights State & Viewer Modal
-  const [highlights, setHighlights] = useState([]);
+  const [highlights, setHighlights] = useState<any[]>([]);
 
   const [activeHighlight, setActiveHighlight] = useState<typeof highlights[0] | null>(null);
   const [activeHighlightSlide, setActiveHighlightSlide] = useState(0);
@@ -134,18 +134,18 @@ export const SocialProfileView: React.FC<SocialProfileViewProps> = ({
   const [newHighlightTitle, setNewHighlightTitle] = useState("");
 
   // 4. Grid Posts with Delete option
-  const [userPosts, setUserPosts] = useState([]);
+  const [userPosts, setUserPosts] = useState<any[]>([]);
 
   const [selectedPost, setSelectedPost] = useState<typeof userPosts[0] | null>(null);
 
   // 5. Creator Showcase Items (Curated personal portfolio of art, photo, design, essays)
-  const [showcaseItems] = useState([]);
+  const [showcaseItems] = useState<any[]>([]);
 
   // 6. Actionable Living Collections (Saved inspiration connected to real-world actions)
-  const [livingCollections] = useState([]);
+  const [livingCollections] = useState<any[]>([]);
 
   // 7. Life Chapters & Memory Vault (S14)
-  const [lifeChapters, setLifeChapters] = useState([]);
+  const [lifeChapters, setLifeChapters] = useState<any[]>([]);
 
   const [isAddChapterModalOpen, setIsAddChapterModalOpen] = useState(false);
   const [newChapterTitle, setNewChapterTitle] = useState("");
