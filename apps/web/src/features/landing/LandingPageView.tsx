@@ -1300,10 +1300,11 @@ export const LandingPageView: React.FC<LandingPageViewProps> = ({
 
           <div className="pt-6 border-t border-white/5 flex flex-col gap-4 text-[11px] text-[#6c6960]">
             <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-5 gap-y-2 text-xs text-[#8c887e]">
+              <a href="/help.html" className="hover:text-white transition">Help Center</a>
               <a href="/legal.html#terms" className="hover:text-white transition">Terms &amp; Conditions</a>
               <a href="/legal.html#privacy" className="hover:text-white transition">Privacy Policy</a>
               <a href="/legal.html#cookies" className="hover:text-white transition">Cookie Policy</a>
-              <a href="/legal.html#guidelines" className="hover:text-white transition">Community Guidelines</a>
+              <a href="/legal.html#guidelines" className="hover:text-white transition">Community &amp; Ban Policy</a>
               <a href="/legal.html#grievance" className="hover:text-white transition">Grievance &amp; Contact</a>
             </div>
             <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
