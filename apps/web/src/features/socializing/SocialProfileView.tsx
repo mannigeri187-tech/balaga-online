@@ -126,61 +126,7 @@ export const SocialProfileView: React.FC<SocialProfileViewProps> = ({
   const avatarFileInputRef = useRef<HTMLInputElement>(null);
 
   // 3. Highlights State & Viewer Modal
-  const [highlights, setHighlights] = useState([
-    {
-      id: "hl-1",
-      title: "vision",
-      coverUrl: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=800&q=80",
-      stories: [
-        {
-          id: "s-1",
-          mediaUrl: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=800&q=80",
-          caption: "Morning misty view over the hills 🌲",
-        },
-        {
-          id: "s-2",
-          mediaUrl: "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=800&q=80",
-          caption: "Architecture walk with friends",
-        },
-      ],
-    },
-    {
-      id: "hl-2",
-      title: "Coorg 🌲",
-      coverUrl: "https://images.unsplash.com/photo-1544717305-2782549b5136?w=800&q=80",
-      stories: [
-        {
-          id: "s-3",
-          mediaUrl: "https://images.unsplash.com/photo-1544717305-2782549b5136?w=800&q=80",
-          caption: "Road trip through plantation trails",
-        },
-      ],
-    },
-    {
-      id: "hl-3",
-      title: "Sketches 🎨",
-      coverUrl: "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?w=800&q=80",
-      stories: [
-        {
-          id: "s-4",
-          mediaUrl: "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?w=800&q=80",
-          caption: "Cubbon Park sketches with watercolors",
-        },
-      ],
-    },
-    {
-      id: "hl-4",
-      title: "Cafes ☕",
-      coverUrl: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=800&q=80",
-      stories: [
-        {
-          id: "s-5",
-          mediaUrl: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=800&q=80",
-          caption: "Best filter coffee bar in town",
-        },
-      ],
-    },
-  ]);
+  const [highlights, setHighlights] = useState([]);
 
   const [activeHighlight, setActiveHighlight] = useState<typeof highlights[0] | null>(null);
   const [activeHighlightSlide, setActiveHighlightSlide] = useState(0);
@@ -188,189 +134,18 @@ export const SocialProfileView: React.FC<SocialProfileViewProps> = ({
   const [newHighlightTitle, setNewHighlightTitle] = useState("");
 
   // 4. Grid Posts with Delete option
-  const [userPosts, setUserPosts] = useState([
-    {
-      id: "p-1",
-      imageUrl: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=800&q=80",
-      caption: "Misty trails and plantation roads in Madikeri 🌲☕",
-      likesCount: 142,
-      commentsCount: 18,
-    },
-    {
-      id: "p-2",
-      imageUrl: "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?w=800&q=80",
-      caption: "Watercolor sketches under Cubbon Park bamboo grove",
-      likesCount: 236,
-      commentsCount: 34,
-    },
-    {
-      id: "p-3",
-      imageUrl: "https://images.unsplash.com/photo-1544717305-2782549b5136?w=800&q=80",
-      caption: "Sunrise cycling rollout to Nandi Hills at dawn",
-      likesCount: 98,
-      commentsCount: 12,
-    },
-    {
-      id: "p-4",
-      imageUrl: "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=800&q=80",
-      caption: "Late evening 35mm film shots around Brigade Road",
-      likesCount: 189,
-      commentsCount: 21,
-    },
-    {
-      id: "p-5",
-      imageUrl: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=800&q=80",
-      caption: "Sunday morning filter coffee & podi dosa ritual",
-      likesCount: 312,
-      commentsCount: 45,
-    },
-    {
-      id: "p-6",
-      imageUrl: "https://images.unsplash.com/photo-145242020-d4c2b47f0c81?w=800&q=80",
-      caption: "Weekend literature reading club notes & journaling",
-      likesCount: 164,
-      commentsCount: 15,
-    },
-  ]);
+  const [userPosts, setUserPosts] = useState([]);
 
   const [selectedPost, setSelectedPost] = useState<typeof userPosts[0] | null>(null);
 
   // 5. Creator Showcase Items (Curated personal portfolio of art, photo, design, essays)
-  const [showcaseItems] = useState([
-    {
-      id: "sc-1",
-      title: "Cubbon Botanical Flora",
-      category: "Watercolor & Gouache",
-      imageUrl: "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?w=1000&q=80",
-      description: "Field studies of bamboo shoots and teak bark under natural morning light on 300gsm cold press paper.",
-      tools: ["Cold Press Arches 300gsm", "Daniel Smith Watercolors", "Escoda Sable"],
-      year: "2026",
-      appreciationsCount: 142,
-    },
-    {
-      id: "sc-2",
-      title: "Monsoon Reflections over Bangalore",
-      category: "35mm Analog Photography",
-      imageUrl: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=1000&q=80",
-      description: "Street reflections, wet asphalt, and amber headlights around Brigade Road after a sudden evening downpour.",
-      tools: ["Leica M6", "Voigtlander 35mm f/1.4", "Kodak Portra 400"],
-      year: "2026",
-      appreciationsCount: 289,
-    },
-    {
-      id: "sc-3",
-      title: "Chill2Build Design Tokens & Spatial UI",
-      category: "Digital Product Architecture",
-      imageUrl: "https://images.unsplash.com/photo-1517649763962-0c623266ddc0?w=1000&q=80",
-      description: "A dark-mode first, tactile design language engineered for high-density multi-world interaction and low cognitive load.",
-      tools: ["Figma", "Tailwind CSS", "CSS 3D Transforms"],
-      year: "2026",
-      appreciationsCount: 318,
-    },
-  ]);
+  const [showcaseItems] = useState([]);
 
   // 6. Actionable Living Collections (Saved inspiration connected to real-world actions)
-  const [livingCollections] = useState([
-    {
-      id: "col-1",
-      title: "Quiet Bangalore Cafes & Green Corners",
-      itemsCount: 3,
-      coverUrl: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=800&q=80",
-      actionType: "radar",
-      actionLabel: "Launch Radar Beacon ⚡",
-    },
-    {
-      id: "col-2",
-      title: "Design Tokens & Motion Studies",
-      itemsCount: 4,
-      coverUrl: "https://images.unsplash.com/photo-1517649763962-0c623266ddc0?w=800&q=80",
-      actionType: "checklist",
-      actionLabel: "Review Checklist 📋",
-    },
-    {
-      id: "col-3",
-      title: "Literature & Regional Essay Vault",
-      itemsCount: 2,
-      coverUrl: "https://images.unsplash.com/photo-145242020-d4c2b47f0c81?w=800&q=80",
-      actionType: "circle",
-      actionLabel: "Open Reading Circle ☕",
-    },
-  ]);
+  const [livingCollections] = useState([]);
 
   // 7. Life Chapters & Memory Vault (S14)
-  const [lifeChapters, setLifeChapters] = useState([
-    {
-      id: "ch-3",
-      title: "Chapter 3: Indiranagar Studio & Building Chill2Build",
-      era: "2025 – Present",
-      location: "Bengaluru, India",
-      summary: "Setting up a hardware & design workspace with friends, prototyping tactile multi-realm software, and dawn cycling loops to Nandi.",
-      isCapsuleLocked: false,
-      capsuleStatusText: "Active Chapter • Open Memory Stream",
-      contributors: [
-        { name: "Priya Rao", avatarUrl: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80" },
-        { name: "Kabir Mehta", avatarUrl: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80" },
-      ],
-      milestones: [
-        {
-          id: "m-31",
-          photoUrl: "https://images.unsplash.com/photo-1517649763962-0c623266ddc0?w=800&q=80",
-          title: "First Studio Workbench Setup",
-          date: "Jan 2026",
-          note: "Soldered the telemetry receivers and framed the first Chill2Build paper sketches on the brick wall.",
-        },
-        {
-          id: "m-32",
-          photoUrl: "https://images.unsplash.com/photo-1544717305-2782549b5136?w=800&q=80",
-          title: "100km Century Ride with Deccan Squad",
-          date: "Mar 2026",
-          note: "Reached Nandi summit before sunrise. Cold wind, hot chai, and zero flats.",
-        },
-      ],
-    },
-    {
-      id: "ch-2",
-      title: "Chapter 2: Western Ghats Coffee Trails & Film Notes",
-      era: "2023 – 2024",
-      location: "Madikeri, Coorg",
-      summary: "One year away from screens in coffee estates, learning 35mm film photography and natural water-coloring in monsoons.",
-      isCapsuleLocked: true,
-      capsuleStatusText: "Time Capsule Locked • Unlocks Dec 31, 2026",
-      contributors: [
-        { name: "Ananya Iyer", avatarUrl: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&q=80" },
-      ],
-      milestones: [
-        {
-          id: "m-21",
-          photoUrl: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=800&q=80",
-          title: "Monsoon Mist over Plantation Ridge",
-          date: "July 2024",
-          note: "Continuous rain for 14 days straight. Watercolors took 6 hours to dry.",
-        },
-      ],
-    },
-    {
-      id: "ch-1",
-      title: "Chapter 1: College Fine Arts & Systems Engineering",
-      era: "2019 – 2023",
-      location: "Mysuru & Bengaluru",
-      summary: "Dual life of distributed computing coursework by night and life drawing sketchbooks by day in Chamundi foothills.",
-      isCapsuleLocked: false,
-      capsuleStatusText: "Graduation Capsule Opened • 48 Shared Memories",
-      contributors: [
-        { name: "Rohit Deshmukh", avatarUrl: "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=100&q=80" },
-      ],
-      milestones: [
-        {
-          id: "m-11",
-          photoUrl: "https://images.unsplash.com/photo-145242020-d4c2b47f0c81?w=800&q=80",
-          title: "Final Year Degree Project & Exhibition",
-          date: "May 2023",
-          note: "Presented the thesis on spatial interfaces for collaborative creator guilds.",
-        },
-      ],
-    },
-  ]);
+  const [lifeChapters, setLifeChapters] = useState([]);
 
   const [isAddChapterModalOpen, setIsAddChapterModalOpen] = useState(false);
   const [newChapterTitle, setNewChapterTitle] = useState("");
