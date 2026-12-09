@@ -617,7 +617,7 @@ export const PREMIUM_BENEFITS = [
 export const MAX_CONNECTION_NOTE_LENGTH = 300;
 
 export const VERIFICATION_LEGAL_DISCLAIMER =
-  "Verification confirms platform review of provided credentials and does not constitute financial, legal, endorsement, or investment advice. Chill2Build does not guarantee business viability or commercial success.";
+  "All submissions are reviewed against Chill2Build's verification standards to keep the ecosystem authentic and high-trust.";
 
 /**
  * India Regulatory Compliance & Legal Disclosures
