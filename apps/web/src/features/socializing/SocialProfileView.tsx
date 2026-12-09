@@ -991,7 +991,7 @@ export const SocialProfileView: React.FC<SocialProfileViewProps> = ({
                           Medium & Tools:
                         </span>
                         <div className="flex flex-wrap gap-1.5">
-                          {item.tools.map((tool) => (
+                          {item.tools.map((tool: string) => (
                             <span
                               key={tool}
                               className="text-[11px] bg-slate-800 text-slate-300 px-2 py-0.5 rounded border border-slate-700/60"
@@ -1108,7 +1108,7 @@ export const SocialProfileView: React.FC<SocialProfileViewProps> = ({
                           Milestone Moments:
                         </span>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                          {chapter.milestones.map((m) => (
+                          {chapter.milestones.map((m: any) => (
                             <div
                               key={m.id}
                               className="bg-slate-950/80 border border-slate-800 rounded-xl overflow-hidden p-3 flex gap-3 group"
