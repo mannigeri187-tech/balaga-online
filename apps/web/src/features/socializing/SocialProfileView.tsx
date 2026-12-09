@@ -1142,7 +1142,7 @@ export const SocialProfileView: React.FC<SocialProfileViewProps> = ({
                           <span className="flex items-center gap-2">
                             <span>Collaborative Memory Contributors:</span>
                             <div className="flex -space-x-1.5">
-                              {chapter.contributors.map((c, i) => (
+                              {chapter.contributors.map((c: any, i: number) => (
                                 <img
                                   key={i}
                                   src={c.avatarUrl}
@@ -1470,7 +1470,7 @@ export const SocialProfileView: React.FC<SocialProfileViewProps> = ({
           <div className="relative w-full max-w-sm aspect-[9/16] bg-slate-950 rounded-none sm:rounded-3xl overflow-hidden shadow-2xl flex flex-col justify-between border border-slate-800">
             {/* Story slide progress indicator */}
             <div className="absolute top-3 left-3 right-3 z-30 flex items-center gap-1.5">
-              {activeHighlight.stories.map((_, i) => (
+              {activeHighlight.stories.map((_: any, i: number) => (
                 <div
                   key={i}
                   className="flex-1 h-1 rounded-full bg-white/30 overflow-hidden"
