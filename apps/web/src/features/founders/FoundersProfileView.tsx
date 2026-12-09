@@ -1,5 +1,6 @@
-import React, { useState } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import { useWorld } from "../../contexts/WorldContext";
+import { useAuth } from "../../contexts/AuthContext";
 import {
   MapPin,
   Briefcase,
@@ -10,9 +11,10 @@ import {
   Building2,
   Sparkles,
   Check,
-  Eye,
   Plus,
   ChevronLeft,
+  Camera,
+  X,
 } from "lucide-react";
 import { PremiumCrown } from "../../components/ui/PremiumCrown";
 import { BlueProjectIcon } from "../../components/ui/VerificationBadge";
@@ -21,235 +23,313 @@ interface FoundersProfileViewProps {
   onNavigateTab?: (tab: string) => void;
 }
 
+interface ExperienceItem {
+  title: string;
+  company: string;
+  period: string;
+}
+
+interface EducationItem {
+  school: string;
+  degree: string;
+  period: string;
+}
+
+const OPPORTUNITY_OPTIONS = [
+  "Co-Founder Collaboration",
+  "Early-Stage Angel Inquiries",
+  "Technical Co-Founder",
+  "Advisor",
+  "Full-Time Role",
+  "Contract / Consulting",
+  "Enterprise Partnerships",
+];
+
+const LOCATION_SUGGESTIONS = [
+  "Bengaluru, Karnataka, India",
+  "Hyderabad, Telangana, India",
+  "Mumbai, Maharashtra, India",
+  "Delhi NCR, India",
+  "Pune, Maharashtra, India",
+  "Chennai, Tamil Nadu, India",
+  "Kolkata, West Bengal, India",
+  "Ahmedabad, Gujarat, India",
+  "Jaipur, Rajasthan, India",
+  "Kochi, Kerala, India",
+  "San Francisco, CA, USA",
+  "New York, NY, USA",
+  "London, United Kingdom",
+  "Singapore",
+  "Dubai, UAE",
+  "Toronto, Canada",
+  "Berlin, Germany",
+  "Remote / Global",
+];
+
 export const FoundersProfileView: React.FC<FoundersProfileViewProps> = ({ onNavigateTab }) => {
   const { founderProfile } = useWorld();
+  const { account, isEmailVerified } = useAuth();
+  const storageKey = `chill2build_founder_profile_${account?.id || "guest"}`;
+
+  const saved = (() => {
+    try {
+      return JSON.parse(localStorage.getItem(storageKey) || "{}");
+    } catch {
+      return {};
+    }
+  })();
+
   const [toastMessage, setToastMessage] = useState<string | null>(null);
-
-  // Editable Profile States with rich defaults
-  const [headline] = useState(
-    founderProfile?.headline ||
-      "Founder & CEO @ PulseEngine AI (YC W24) | Building Vernacular Settlement Infrastructure | Ex-Razorpay Senior Staff Engineer | Angel Investor"
-  );
-  const [aboutText, setAboutText] = useState(
-    founderProfile?.bio ||
-      `10+ years engineering high-throughput fintech infrastructure across India. At Razorpay, I architected the core UPI payout rail handling over ₹15,000 Cr monthly volume with 99.99% uptime.
-
-Deeply passionate about open settlement protocols, Go microservices, and distributed databases. Currently bootstrapping PulseEngine AI to solve telemetry for vernacular fintechs in India.
-
-Always open to connecting with passionate engineers, angel investors, and potential co-founders.`
-  );
+  const [avatarUrl, setAvatarUrl] = useState<string>(saved.avatarUrl || "");
+  const [bannerUrl, setBannerUrl] = useState<string>(saved.bannerUrl || "");
+  const [headline, setHeadline] = useState<string>(saved.headline ?? founderProfile?.headline ?? "");
+  const [aboutText, setAboutText] = useState<string>(saved.aboutText ?? founderProfile?.bio ?? "");
+  const [location, setLocation] = useState<string>(saved.location ?? founderProfile?.broadLocation ?? "");
+  const [opportunities, setOpportunities] = useState<string[]>(saved.opportunities || []);
+  const [experiences, setExperiences] = useState<ExperienceItem[]>(saved.experiences || []);
+  const [educations, setEducations] = useState<EducationItem[]>(saved.educations || []);
+  const [skills, setSkills] = useState<string[]>(saved.skills || founderProfile?.skills || []);
+  const [connectionsCount] = useState<number>(saved.connectionsCount || 0);
+  const [followersCount] = useState<number>(saved.followersCount || 0);
 
   const [isEditingAbout, setIsEditingAbout] = useState(false);
   const [tempAbout, setTempAbout] = useState(aboutText);
-  const [isOpenToOpportunities, setIsOpenToOpportunities] = useState(true);
+  const [showOppModal, setShowOppModal] = useState(false);
+  const [showSectionModal, setShowSectionModal] = useState(false);
 
-  const handleSaveAbout = () => {
-    setAboutText(tempAbout);
-    setIsEditingAbout(false);
-    setToastMessage("About section updated!");
+  // Add Profile Section form states
+  const [newHeadline, setNewHeadline] = useState(headline);
+  const [newLocation, setNewLocation] = useState(location);
+  const [newExpTitle, setNewExpTitle] = useState("");
+  const [newExpCompany, setNewExpCompany] = useState("");
+  const [newExpPeriod, setNewExpPeriod] = useState("");
+  const [newEduSchool, setNewEduSchool] = useState("");
+  const [newEduDegree, setNewEduDegree] = useState("");
+  const [newSkill, setNewSkill] = useState("");
+
+  const avatarInputRef = useRef<HTMLInputElement>(null);
+  const bannerInputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    localStorage.setItem(
+      storageKey,
+      JSON.stringify({
+        avatarUrl,
+        bannerUrl,
+        headline,
+        aboutText,
+        location,
+        opportunities,
+        experiences,
+        educations,
+        skills,
+        connectionsCount,
+        followersCount,
+      })
+    );
+  }, [storageKey, avatarUrl, bannerUrl, headline, aboutText, location, opportunities, experiences, educations, skills, connectionsCount, followersCount]);
+
+  const notify = (msg: string) => {
+    setToastMessage(msg);
     setTimeout(() => setToastMessage(null), 2500);
   };
 
+  const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>, setter: (v: string) => void, label: string) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === "string") {
+        setter(reader.result);
+        notify(`${label} updated!`);
+      }
+    };
+    reader.readAsDataURL(file);
+  };
+
+  const toggleOpportunity = (opt: string) => {
+    setOpportunities((prev) => (prev.includes(opt) ? prev.filter((x) => x !== opt) : [...prev, opt]));
+  };
+
+  const handleSaveSections = () => {
+    setHeadline(newHeadline.trim());
+    setLocation(newLocation.trim());
+    if (newExpTitle.trim() && newExpCompany.trim()) {
+      setExperiences((prev) => [{ title: newExpTitle.trim(), company: newExpCompany.trim(), period: newExpPeriod.trim() || "Present" }, ...prev]);
+      setNewExpTitle("");
+      setNewExpCompany("");
+      setNewExpPeriod("");
+    }
+    if (newEduSchool.trim() && newEduDegree.trim()) {
+      setEducations((prev) => [{ school: newEduSchool.trim(), degree: newEduDegree.trim(), period: "" }, ...prev]);
+      setNewEduSchool("");
+      setNewEduDegree("");
+    }
+    if (newSkill.trim()) {
+      const added = newSkill.split(",").map((s) => s.trim()).filter(Boolean);
+      setSkills((prev) => Array.from(new Set([...prev, ...added])));
+      setNewSkill("");
+    }
+    setShowSectionModal(false);
+    notify("Profile saved!");
+  };
+
+  const isVerifiedFounder = Boolean(isEmailVerified && account?.is18PlusVerified);
+  const isPremium = account?.subscriptionTier === "premium";
+  const displayName = founderProfile?.displayName || account?.email?.split("@")[0] || "Founder";
+  const initial = displayName.charAt(0).toUpperCase();
+
   return (
-    <div className="max-w-4xl mx-auto space-y-6">
-      {/* Toast Notification */}
+    <div className="max-w-5xl mx-auto pb-16 space-y-6 animate-in fade-in duration-300">
       {toastMessage && (
-        <div className="fixed bottom-8 right-8 z-50 bg-emerald-950 border border-emerald-500 text-emerald-300 text-xs px-4 py-2.5 rounded-xl shadow-2xl flex items-center gap-2 animate-in fade-in slide-in-from-bottom-2">
-          <Check className="w-4 h-4 text-emerald-400" />
-          <span>{toastMessage}</span>
+        <div className="fixed bottom-6 right-6 z-50 px-4 py-3 rounded-xl bg-emerald-600 text-white text-xs font-bold shadow-2xl flex items-center gap-2">
+          <Check className="w-4 h-4" />
+          {toastMessage}
         </div>
       )}
 
-      {/* Back to Dashboard Navigation */}
       {onNavigateTab && (
         <button
           onClick={() => onNavigateTab("dashboard")}
-          className="flex items-center gap-1.5 text-xs text-slate-400 hover:text-emerald-400 font-semibold transition-colors"
+          className="flex items-center gap-1.5 text-xs font-semibold text-slate-400 hover:text-white transition"
         >
-          <ChevronLeft className="w-4 h-4" />
-          <span>Back to Founders Command Center</span>
+          <ChevronLeft className="w-4 h-4" /> Back to Founders Command Center
         </button>
       )}
 
-      {/* ========================================================
-          1. LINKEDIN MAIN PROFILE HEADER CARD
-      ======================================================== */}
-      <div className="bg-slate-900/60 border border-slate-800 rounded-2xl overflow-hidden shadow-sm relative">
-        {/* Cover Banner */}
-        <div className="h-44 sm:h-56 w-full bg-gradient-to-r from-emerald-950 via-slate-900 to-indigo-950 relative overflow-hidden">
-          <div className="absolute inset-0 opacity-20 bg-[radial-gradient(#10b981_1px,transparent_1px)] [background-size:16px_16px]" />
-          <div className="absolute top-4 right-4 bg-slate-950/70 border border-slate-800 backdrop-blur-md px-3 py-1.5 rounded-xl text-[11px] text-emerald-400 font-semibold flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5" /> Verified Founder Account
+      {/* Hidden File Inputs */}
+      <input ref={avatarInputRef} type="file" accept="image/*" className="hidden" onChange={(e) => handleImageUpload(e, setAvatarUrl, "Profile photo")} />
+      <input ref={bannerInputRef} type="file" accept="image/*" className="hidden" onChange={(e) => handleImageUpload(e, setBannerUrl, "Banner photo")} />
+
+      {/* HERO PROFILE CARD */}
+      <div className="rounded-3xl border border-slate-800 bg-slate-900/60 overflow-hidden shadow-2xl">
+        {/* Banner (Click to Upload) */}
+        <div
+          onClick={() => bannerInputRef.current?.click()}
+          className="h-44 sm:h-52 relative cursor-pointer group bg-gradient-to-r from-emerald-950 via-slate-900 to-indigo-950 overflow-hidden"
+          title="Click to upload banner photo"
+        >
+          {bannerUrl && <img src={bannerUrl} alt="Profile Banner" className="w-full h-full object-cover" />}
+          <div className="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition flex items-center justify-center opacity-0 group-hover:opacity-100">
+            <span className="px-3 py-1.5 rounded-xl bg-slate-950/90 border border-slate-700 text-xs font-semibold text-white flex items-center gap-1.5">
+              <Camera className="w-3.5 h-3.5" /> Upload Banner Photo
+            </span>
           </div>
+          {isVerifiedFounder && (
+            <div className="absolute top-4 right-4 px-3 py-1.5 rounded-full bg-slate-950/80 border border-emerald-500/30 text-emerald-400 text-[11px] font-bold flex items-center gap-1.5">
+              <Sparkles className="w-3.5 h-3.5" /> Verified Account
+            </div>
+          )}
         </div>
 
-        {/* Profile Details Container */}
-        <div className="px-6 pb-6 pt-0 relative">
-          {/* Circular Avatar overlapping banner */}
-          <div className="relative -mt-16 sm:-mt-20 mb-4 inline-block">
-            <div className="w-28 h-28 sm:w-36 sm:h-36 rounded-full border-4 border-slate-950 bg-slate-800 shadow-xl overflow-hidden flex items-center justify-center font-bold text-3xl sm:text-4xl text-emerald-400">
-              {founderProfile?.avatarUrl ? (
-                <img
-                  src={founderProfile.avatarUrl}
-                  alt={founderProfile.displayName}
-                  className="w-full h-full object-cover"
-                />
-              ) : (
-                <span>{founderProfile?.displayName ? founderProfile.displayName[0] : "A"}</span>
-              )}
+        {/* Profile Details */}
+        <div className="px-6 sm:px-8 pb-8 relative">
+          {/* Avatar (Click to Upload) */}
+          <div
+            onClick={() => avatarInputRef.current?.click()}
+            className="-mt-16 mb-4 relative inline-block cursor-pointer group"
+            title="Click to upload profile photo"
+          >
+            <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-full border-4 border-slate-950 bg-slate-800 flex items-center justify-center text-4xl font-black text-emerald-400 shadow-2xl overflow-hidden">
+              {avatarUrl ? <img src={avatarUrl} alt={displayName} className="w-full h-full object-cover" /> : initial}
             </div>
-            <div
-              className="absolute bottom-1 right-2 w-6 h-6 rounded-full bg-emerald-500 border-2 border-slate-950 flex items-center justify-center text-slate-950 text-[10px] font-black"
-              title="Verified Founder Identity"
-            >
-              ✓
+            <div className="absolute inset-0 rounded-full bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+              <Camera className="w-6 h-6 text-white" />
             </div>
           </div>
 
-          {/* Name & Headline */}
           <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
-            <div className="space-y-1.5 max-w-xl">
+            <div className="space-y-1.5 max-w-2xl">
               <div className="flex items-center gap-2 flex-wrap">
-                <h1 className="text-xl sm:text-2xl font-bold text-white">
-                  {founderProfile?.displayName || "Aarav Mehta"}
-                </h1>
-                <PremiumCrown size="md" />
-                <BlueProjectIcon size={20} />
-                <span className="text-xs text-slate-400 font-medium">(He/Him)</span>
-                <span className="text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 font-semibold border border-emerald-500/20">
-                  Founder
-                </span>
+                <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">{displayName}</h1>
+                {isPremium && <PremiumCrown size={18} />}
+                {isVerifiedFounder && (
+                  <span title="Verified Account">
+                    <BlueProjectIcon size={16} />
+                  </span>
+                )}
               </div>
 
-              <p className="text-xs sm:text-sm text-slate-200 leading-relaxed font-normal">
-                {headline}
+              <p className="text-sm text-slate-300 font-medium leading-relaxed">
+                {headline || <span className="text-slate-500 italic">No headline added yet — click &ldquo;Add Profile Section&rdquo; to add yours.</span>}
               </p>
 
-              <div className="flex flex-wrap items-center gap-y-1 gap-x-3 text-xs text-slate-400 pt-1">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-1 text-xs text-slate-400">
                 <span className="flex items-center gap-1">
-                  <MapPin className="w-3.5 h-3.5 text-slate-400" />
-                  {founderProfile?.broadLocation || "Bengaluru, Karnataka, India"}
+                  <MapPin className="w-3.5 h-3.5 text-slate-500" />
+                  {location || "Location not set"}
                 </span>
                 <span>•</span>
-                <span className="text-emerald-400 font-semibold cursor-pointer hover:underline">
-                  Contact info
-                </span>
-              </div>
-
-              <div className="flex items-center gap-3 text-xs pt-1">
-                <span className="font-bold text-emerald-400">500+ connections</span>
+                <span className="font-bold text-emerald-400">{connectionsCount} connections</span>
                 <span>•</span>
-                <span className="text-slate-400">6,180 followers</span>
+                <span>{followersCount} followers</span>
               </div>
             </div>
 
-            {/* Current Affiliations */}
-            <div className="hidden md:flex flex-col gap-2 shrink-0 max-w-xs text-xs">
-              <div className="flex items-center gap-2 p-2 rounded-xl bg-slate-950/60 border border-slate-800">
-                <Building2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                <span className="font-medium text-slate-200 truncate">
-                  PulseEngine AI (Founder & CEO)
-                </span>
+            {(experiences[0] || educations[0]) && (
+              <div className="space-y-2 text-xs text-slate-300 shrink-0">
+                {experiences[0] && (
+                  <div className="flex items-center gap-2 bg-slate-950/60 border border-slate-800 px-3 py-2 rounded-xl">
+                    <Building2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                    <span className="font-semibold">{experiences[0].company} ({experiences[0].title})</span>
+                  </div>
+                )}
+                {educations[0] && (
+                  <div className="flex items-center gap-2 bg-slate-950/60 border border-slate-800 px-3 py-2 rounded-xl">
+                    <GraduationCap className="w-4 h-4 text-indigo-400 shrink-0" />
+                    <span className="font-semibold">{educations[0].school}</span>
+                  </div>
+                )}
               </div>
-              <div className="flex items-center gap-2 p-2 rounded-xl bg-slate-950/60 border border-slate-800">
-                <GraduationCap className="w-4 h-4 text-indigo-400 shrink-0" />
-                <span className="font-medium text-slate-200 truncate">
-                  IIT Madras (Computer Science)
-                </span>
-              </div>
-            </div>
+            )}
           </div>
 
-          {/* Action Buttons Row */}
-          <div className="flex flex-wrap items-center gap-2.5 pt-5">
+          {/* Action Buttons */}
+          <div className="flex flex-wrap items-center gap-2.5 mt-6">
             <button
-              type="button"
-              onClick={() => {
-                const next = !isOpenToOpportunities;
-                setIsOpenToOpportunities(next);
-                setToastMessage(next ? "Status updated: Open to Opportunities" : "Status updated: Focused on Current Venture");
-                setTimeout(() => setToastMessage(null), 2500);
-              }}
-              className={`px-5 py-2 rounded-xl text-xs font-semibold shadow-md transition-colors ${
-                isOpenToOpportunities
-                  ? "bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-emerald-950/50"
-                  : "bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700"
-              }`}
+              onClick={() => setShowOppModal(true)}
+              className="px-4 py-2 rounded-xl font-bold text-xs bg-emerald-600 hover:bg-emerald-500 text-white shadow-lg shadow-emerald-900/30 transition"
             >
-              {isOpenToOpportunities ? "Open to Opportunities" : "Focused on Venture"}
+              Open to Opportunities
             </button>
             <button
-              type="button"
-              onClick={() => {
-                setToastMessage("Choose section: Patents, Advisory, or Certifications");
-                setTimeout(() => setToastMessage(null), 2500);
-              }}
-              className="px-5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-700 transition-colors"
+              onClick={() => setShowSectionModal(true)}
+              className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold text-xs transition"
             >
               Add Profile Section
             </button>
             <button
               onClick={() => {
-                navigator.clipboard.writeText(window.location.href);
-                setToastMessage("Profile URL copied!");
-                setTimeout(() => setToastMessage(null), 2500);
+                navigator.clipboard?.writeText(window.location.href);
+                notify("Profile link copied!");
               }}
-              className="px-4 py-2 rounded-xl bg-slate-950 hover:bg-slate-900 text-slate-300 text-xs font-semibold border border-slate-800 transition-colors flex items-center gap-1.5"
+              className="px-3.5 py-2 rounded-xl bg-slate-950 hover:bg-slate-800 text-slate-300 border border-slate-800 font-semibold text-xs flex items-center gap-1.5 transition"
             >
               <Share2 className="w-3.5 h-3.5" /> Share
             </button>
           </div>
 
-          {/* "Open To" Box */}
-          <div className="mt-5 p-3.5 rounded-xl bg-emerald-950/20 border border-emerald-500/30 text-xs space-y-1">
-            <div className="flex items-center gap-1.5 text-emerald-400 font-bold">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>Open to Co-Founder Collaboration & Early-Stage Angel Inquiries</span>
+          {/* Publicly Visible Opportunities Banner */}
+          {opportunities.length > 0 && (
+            <div className="mt-5 p-4 rounded-2xl bg-emerald-950/30 border border-emerald-500/20 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <div className="text-xs font-bold text-emerald-400">
+                  Open to {opportunities.slice(0, 2).join(" & ")}
+                </div>
+                <div className="text-xs text-slate-300 mt-0.5">
+                  {opportunities.join(", ")} {location ? `• ${location}` : ""}
+                </div>
+              </div>
+              <button onClick={() => setShowOppModal(true)} className="text-[11px] text-emerald-400 underline self-start sm:self-center">
+                Edit
+              </button>
             </div>
-            <p className="text-[11px] text-slate-300">
-              Technical Co-Founder, Advisor, Enterprise FinTech Partnerships • Bengaluru
-            </p>
-          </div>
+          )}
         </div>
       </div>
 
-      {/* ========================================================
-          2. LINKEDIN PRIVATE ANALYTICS CARD
-      ======================================================== */}
-      <div className="bg-slate-900/60 border border-slate-800 rounded-2xl p-5 space-y-3 shadow-sm">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <Eye className="w-4 h-4 text-emerald-400" />
-            <h3 className="font-bold text-sm text-white">Analytics</h3>
-            <span className="text-[10px] text-slate-500">• Private to you</span>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div className="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800">
-            <span className="block text-lg font-bold text-emerald-400">384</span>
-            <span className="text-xs text-slate-300 font-medium">Profile viewers</span>
-            <p className="text-[10px] text-slate-500">Past 90 days • +28% this week</p>
-          </div>
-
-          <div className="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800">
-            <span className="block text-lg font-bold text-white">1,820</span>
-            <span className="text-xs text-slate-300 font-medium">Post impressions</span>
-            <p className="text-[10px] text-slate-500">Check out who engaged</p>
-          </div>
-
-          <div className="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800">
-            <span className="block text-lg font-bold text-purple-400">92</span>
-            <span className="text-xs text-slate-300 font-medium">Search appearances</span>
-            <p className="text-[10px] text-slate-500">Found in FinTech keywords</p>
-          </div>
-        </div>
-      </div>
-
-      {/* ========================================================
-          3. ABOUT SECTION
-      ======================================================== */}
-      <div className="bg-slate-900/60 border border-slate-800 rounded-2xl p-6 space-y-3 shadow-sm">
+      {/* ABOUT SECTION */}
+      <div className="rounded-3xl border border-slate-800 bg-slate-900/50 p-6 sm:p-8 space-y-3">
         <div className="flex items-center justify-between">
           <h2 className="text-base font-bold text-white">About</h2>
           <button
@@ -257,151 +337,200 @@ Always open to connecting with passionate engineers, angel investors, and potent
               setTempAbout(aboutText);
               setIsEditingAbout(!isEditingAbout);
             }}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800"
+            className="p-2 rounded-xl bg-slate-800/80 hover:bg-slate-800 text-slate-300 transition"
           >
             <Edit3 className="w-4 h-4" />
           </button>
         </div>
-
         {isEditingAbout ? (
           <div className="space-y-3">
             <textarea
-              rows={5}
               value={tempAbout}
               onChange={(e) => setTempAbout(e.target.value)}
-              className="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs text-slate-200 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+              rows={4}
+              placeholder="Write your bio..."
+              className="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-sm text-slate-200 focus:outline-none focus:border-emerald-500"
             />
             <div className="flex justify-end gap-2">
+              <button onClick={() => setIsEditingAbout(false)} className="px-4 py-1.5 rounded-lg bg-slate-800 text-xs text-slate-300">Cancel</button>
               <button
-                onClick={() => setIsEditingAbout(false)}
-                className="px-3 py-1.5 rounded-lg bg-slate-800 text-xs text-slate-300 hover:text-white"
-              >
-                Cancel
-              </button>
-              <button
-                onClick={handleSaveAbout}
-                className="px-3 py-1.5 rounded-lg bg-emerald-600 text-xs text-white hover:bg-emerald-500 font-semibold"
+                onClick={() => {
+                  setAboutText(tempAbout);
+                  setIsEditingAbout(false);
+                  notify("About section updated!");
+                }}
+                className="px-4 py-1.5 rounded-lg bg-emerald-600 text-xs font-bold text-white"
               >
                 Save
               </button>
             </div>
           </div>
         ) : (
-          <p className="text-xs sm:text-sm text-slate-300 leading-relaxed whitespace-pre-line">
-            {aboutText}
+          <p className="text-sm text-slate-300 leading-relaxed whitespace-pre-line">
+            {aboutText || <span className="text-slate-500 italic">No bio added yet.</span>}
           </p>
         )}
       </div>
 
-      {/* ========================================================
-          4. EXPERIENCE SECTION
-      ======================================================== */}
-      <div className="bg-slate-900/60 border border-slate-800 rounded-2xl p-6 space-y-5 shadow-sm">
+      {/* EXPERIENCE & EDUCATION */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="rounded-3xl border border-slate-800 bg-slate-900/50 p-6 space-y-4">
+          <div className="flex items-center justify-between">
+            <h2 className="text-base font-bold text-white flex items-center gap-2">
+              <Briefcase className="w-4 h-4 text-emerald-400" /> Experience
+            </h2>
+            <button onClick={() => setShowSectionModal(true)} className="text-xs text-emerald-400 hover:underline flex items-center gap-1">
+              <Plus className="w-3.5 h-3.5" /> Add
+            </button>
+          </div>
+          {experiences.length === 0 ? (
+            <p className="text-xs text-slate-500 italic">No experience added yet.</p>
+          ) : (
+            <div className="space-y-3">
+              {experiences.map((exp, i) => (
+                <div key={i} className="p-3 rounded-xl bg-slate-950/60 border border-slate-800">
+                  <div className="text-sm font-bold text-white">{exp.title}</div>
+                  <div className="text-xs text-slate-300">{exp.company} • {exp.period}</div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+
+        <div className="rounded-3xl border border-slate-800 bg-slate-900/50 p-6 space-y-4">
+          <div className="flex items-center justify-between">
+            <h2 className="text-base font-bold text-white flex items-center gap-2">
+              <GraduationCap className="w-4 h-4 text-indigo-400" /> Education
+            </h2>
+            <button onClick={() => setShowSectionModal(true)} className="text-xs text-indigo-400 hover:underline flex items-center gap-1">
+              <Plus className="w-3.5 h-3.5" /> Add
+            </button>
+          </div>
+          {educations.length === 0 ? (
+            <p className="text-xs text-slate-500 italic">No education added yet.</p>
+          ) : (
+            <div className="space-y-3">
+              {educations.map((edu, i) => (
+                <div key={i} className="p-3 rounded-xl bg-slate-950/60 border border-slate-800">
+                  <div className="text-sm font-bold text-white">{edu.school}</div>
+                  <div className="text-xs text-slate-300">{edu.degree}</div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* SKILLS */}
+      <div className="rounded-3xl border border-slate-800 bg-slate-900/50 p-6 space-y-3">
         <div className="flex items-center justify-between">
           <h2 className="text-base font-bold text-white flex items-center gap-2">
-            <Briefcase className="w-4 h-4 text-emerald-400" />
-            <span>Experience</span>
+            <Award className="w-4 h-4 text-amber-400" /> Skills
           </h2>
-          <button
-            type="button"
-            onClick={() => {
-              setToastMessage("Add new role or venture form opened");
-              setTimeout(() => setToastMessage(null), 2500);
-            }}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
-            title="Add Experience"
-          >
-            <Plus className="w-4 h-4" />
+          <button onClick={() => setShowSectionModal(true)} className="text-xs text-amber-400 hover:underline flex items-center gap-1">
+            <Plus className="w-3.5 h-3.5" /> Add
           </button>
         </div>
-
-        <div className="space-y-6">
-          <div className="flex items-start gap-4 text-xs">
-            <div className="w-10 h-10 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-center font-bold text-emerald-400 shrink-0 text-sm">
-              P
-            </div>
-            <div className="space-y-1 flex-1">
-              <h3 className="font-bold text-sm text-slate-100">Founder & CEO</h3>
-              <div className="text-xs text-slate-300 font-medium">PulseEngine AI • Full-time</div>
-              <div className="text-[11px] text-slate-400">Jan 2024 – Present • 1 yr 3 mos</div>
-              <div className="text-[11px] text-slate-500">Bengaluru, Karnataka, India • Hybrid</div>
-              <p className="text-slate-300 leading-relaxed pt-1">
-                Bootstrapping India's next-gen vernacular fintech telemetry and settlement mesh. Scaled initial pilot to 40+ SMB customers.
-              </p>
-            </div>
-          </div>
-
-          <div className="flex items-start gap-4 text-xs">
-            <div className="w-10 h-10 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-center font-bold text-emerald-400 shrink-0 text-sm">
-              R
-            </div>
-            <div className="space-y-1 flex-1">
-              <h3 className="font-bold text-sm text-slate-100">Senior Staff Software Engineer</h3>
-              <div className="text-xs text-slate-300 font-medium">Razorpay • Full-time</div>
-              <div className="text-[11px] text-slate-400">2020 – 2024 • 4 yrs</div>
-              <div className="text-[11px] text-slate-500">Bengaluru, India</div>
-              <p className="text-slate-300 leading-relaxed pt-1">
-                Led core checkout & payout rails processing ₹15,000 Cr+ monthly volume. Architected Go microservices and multi-region database sharding.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* ========================================================
-          5. EDUCATION SECTION
-      ======================================================== */}
-      <div className="bg-slate-900/60 border border-slate-800 rounded-2xl p-6 space-y-4 shadow-sm">
-        <h2 className="text-base font-bold text-white flex items-center gap-2">
-          <GraduationCap className="w-4 h-4 text-emerald-400" />
-          <span>Education</span>
-        </h2>
-
-        <div className="flex items-start gap-4 text-xs">
-          <div className="w-10 h-10 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-center font-bold text-indigo-400 shrink-0 text-sm">
-            I
-          </div>
-          <div className="space-y-0.5">
-            <h3 className="font-bold text-sm text-slate-100">
-              Indian Institute of Technology, Madras (IIT-M)
-            </h3>
-            <p className="text-slate-300 font-medium">
-              Bachelor of Technology (B.Tech), Computer Science and Engineering
-            </p>
-            <p className="text-[11px] text-slate-400">2013 – 2017</p>
-            <p className="text-[11px] text-emerald-400 font-semibold">Grade: 9.2 / 10 CGPA</p>
-          </div>
-        </div>
-      </div>
-
-      {/* ========================================================
-          6. SKILLS & ENDORSEMENTS
-      ======================================================== */}
-      <div className="bg-slate-900/60 border border-slate-800 rounded-2xl p-6 space-y-4 shadow-sm">
-        <h2 className="text-base font-bold text-white flex items-center gap-2">
-          <Award className="w-4 h-4 text-emerald-400" />
-          <span>Skills & Endorsements</span>
-        </h2>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          {[
-            { name: "FinTech Rails & UPI Infrastructure", count: 64 },
-            { name: "Go & High-Concurrency Systems", count: 52 },
-            { name: "PostgreSQL & Distributed Storage", count: 41 },
-            { name: "Engineering Leadership & Hiring", count: 33 },
-          ].map((s) => (
-            <div
-              key={s.name}
-              className="p-3 rounded-xl bg-slate-950/60 border border-slate-800 flex items-center justify-between"
-            >
-              <span className="font-semibold text-xs text-slate-200">{s.name}</span>
-              <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 font-bold border border-emerald-500/20">
-                {s.count} endorsements
+        {skills.length === 0 ? (
+          <p className="text-xs text-slate-500 italic">No skills added yet.</p>
+        ) : (
+          <div className="flex flex-wrap gap-2">
+            {skills.map((s) => (
+              <span key={s} className="px-3 py-1 rounded-full bg-slate-800 text-xs font-semibold text-slate-200 border border-slate-700">
+                {s}
               </span>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        )}
       </div>
+
+      {/* OPEN TO OPPORTUNITIES MODAL */}
+      {showOppModal && (
+        <div className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
+          <div className="w-full max-w-md rounded-2xl bg-slate-900 border border-slate-700 p-6 space-y-4">
+            <div className="flex items-center justify-between">
+              <h3 className="text-base font-bold text-white">Open to Opportunities</h3>
+              <button onClick={() => setShowOppModal(false)} className="text-slate-400 hover:text-white"><X className="w-4 h-4" /></button>
+            </div>
+            <p className="text-xs text-slate-400">Select what you&rsquo;re open to. This will be visible on your profile to all visitors.</p>
+            <div className="space-y-2">
+              {OPPORTUNITY_OPTIONS.map((opt) => {
+                const active = opportunities.includes(opt);
+                return (
+                  <button
+                    key={opt}
+                    onClick={() => toggleOpportunity(opt)}
+                    className={`w-full text-left px-3.5 py-2.5 rounded-xl border text-xs font-semibold flex items-center justify-between transition ${
+                      active ? "bg-emerald-950/60 border-emerald-500 text-emerald-300" : "bg-slate-950 border-slate-800 text-slate-300"
+                    }`}
+                  >
+                    <span>{opt}</span>
+                    {active && <Check className="w-4 h-4 text-emerald-400" />}
+                  </button>
+                );
+              })}
+            </div>
+            <button
+              onClick={() => {
+                setShowOppModal(false);
+                notify("Opportunities updated!");
+              }}
+              className="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold"
+            >
+              Save &amp; Display on Profile
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* ADD PROFILE SECTION MODAL */}
+      {showSectionModal && (
+        <div className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
+          <div className="w-full max-w-lg rounded-2xl bg-slate-900 border border-slate-700 p-6 space-y-4 max-h-[90vh] overflow-y-auto">
+            <div className="flex items-center justify-between">
+              <h3 className="text-base font-bold text-white">Edit / Add Profile Section</h3>
+              <button onClick={() => setShowSectionModal(false)} className="text-slate-400 hover:text-white"><X className="w-4 h-4" /></button>
+            </div>
+
+            <div className="space-y-3 text-xs">
+              <div>
+                <label className="text-slate-400 block mb-1">Headline</label>
+                <input value={newHeadline} onChange={(e) => setNewHeadline(e.target.value)} placeholder="e.g., Founder & Full-Stack Engineer" className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white" />
+              </div>
+
+              <div>
+                <label className="text-slate-400 block mb-1">Location (Search City, State, Country)</label>
+                <input list="chill2build-locations" value={newLocation} onChange={(e) => setNewLocation(e.target.value)} placeholder="Type city, state, or country..." className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white" />
+                <datalist id="chill2build-locations">
+                  {LOCATION_SUGGESTIONS.map((loc) => <option key={loc} value={loc} />)}
+                </datalist>
+              </div>
+
+              <div className="pt-2 border-t border-slate-800 space-y-2">
+                <div className="font-bold text-slate-200">Add Experience</div>
+                <input value={newExpTitle} onChange={(e) => setNewExpTitle(e.target.value)} placeholder="Role / Title (e.g., Founder)" className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white" />
+                <input value={newExpCompany} onChange={(e) => setNewExpCompany(e.target.value)} placeholder="Company / Startup" className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white" />
+                <input value={newExpPeriod} onChange={(e) => setNewExpPeriod(e.target.value)} placeholder="Period (e.g., 2024 - Present)" className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white" />
+              </div>
+
+              <div className="pt-2 border-t border-slate-800 space-y-2">
+                <div className="font-bold text-slate-200">Add Education</div>
+                <input value={newEduSchool} onChange={(e) => setNewEduSchool(e.target.value)} placeholder="University / College" className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white" />
+                <input value={newEduDegree} onChange={(e) => setNewEduDegree(e.target.value)} placeholder="Degree / Field" className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white" />
+              </div>
+
+              <div className="pt-2 border-t border-slate-800 space-y-2">
+                <div className="font-bold text-slate-200">Add Skills (comma separated)</div>
+                <input value={newSkill} onChange={(e) => setNewSkill(e.target.value)} placeholder="e.g., React, Node.js, AI, Product" className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white" />
+              </div>
+            </div>
+
+            <button onClick={handleSaveSections} className="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">
+              Save Profile Changes
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

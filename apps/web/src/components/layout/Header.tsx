@@ -79,15 +79,6 @@ export const Header: React.FC<HeaderProps> = ({ onNavigateTab }) => {
       {/* TOP-RIGHT CORNER: Navigation Actions, Profile Avatar & Dropdown */}
       <div className="flex items-center gap-2.5">
         <button
-          onClick={() => handleMenuClick("landing")}
-          className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700/80 text-xs font-semibold transition"
-          title="View Public Landing Page"
-        >
-          <Globe className="w-3.5 h-3.5 text-emerald-400" />
-          <span>Landing Page</span>
-        </button>
-
-        <button
           onClick={() => handleMenuClick("payment")}
           className="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-950/40 hover:bg-emerald-900/50 text-emerald-300 border border-emerald-800/60 text-xs font-semibold transition"
           title="Open Zero-Fee UPI Payment Gateway"
