@@ -4,7 +4,6 @@ import {
   AlertCircle,
   Check,
   X,
-  Info,
   Building,
   Rocket,
 } from "lucide-react";
