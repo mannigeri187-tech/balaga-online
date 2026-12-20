@@ -546,6 +546,8 @@ export const ProductLaunchpadView: React.FC<ProductLaunchpadViewProps> = ({ onNa
             { id: "today", label: "Today's Launches", icon: Sparkles },
             { id: "trending", label: "Trending", icon: TrendingUp },
             { id: "upcoming", label: "Upcoming & Beta", icon: Clock },
+            { id: "beta", label: "Needs Beta Testers", icon: Sparkles },
+            { id: "collaborators", label: "Needs Collaborators", icon: Users },
             { id: "recent", label: "Recently Launched", icon: Calendar },
             { id: "popular_week", label: "Popular This Week", icon: Star },
             { id: "all", label: "Explore All", icon: Layers },
@@ -634,7 +636,8 @@ export const ProductLaunchpadView: React.FC<ProductLaunchpadViewProps> = ({ onNa
             onChange={(e) => setSortBy(e.target.value)}
             className="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-xs text-slate-200 focus:outline-none focus:border-emerald-500 appearance-none"
           >
-            <option value="upvotes">Most Upvoted</option>
+            <option value="upvotes">Most Supported (Upvotes)</option>
+            <option value="discussed">Most Discussed</option>
             <option value="recent">Newest Launches</option>
             <option value="rating">Highest Rated</option>
             <option value="views">Most Viewed</option>
